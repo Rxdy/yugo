@@ -19,6 +19,14 @@ Journal des décisions, de la plus récente à la plus ancienne. Une décision n
 | D16 | **Comptes créés uniquement par l'administrateur** : pas d'inscription libre. L'administrateur donne à chaque utilisateur un espace limité (quota), qu'il peut augmenter à tout moment. | Cloisonner l'usage et éviter que n'importe qui utilise le service. |
 | D17 | **Confidentialité : l'administrateur ne voit rien du contenu des autres** (ni fichiers, ni noms, ni dossiers). Il ne voit que ce qu'il faut pour administrer (existence du compte, quota et espace utilisé : à confirmer). | Chacun garde son intimité. Exigence forte, à tester. |
 | D18 | **Sauvegarde et restitution par utilisateur** : l'administrateur peut produire un export (dump) d'un seul utilisateur et le lui remettre, sans mélanger avec les autres. | Pouvoir rendre à quelqu'un ses données, et seulement les siennes. Doit être compatible avec D17 (l'export ne doit pas révéler le contenu à l'administrateur, ou l'accès doit être explicite). |
+| D19 | **Export et restitution** : l'administrateur peut produire et remettre une sauvegarde, mais **seul l'utilisateur concerné peut la télécharger**. Pour restaurer, l'administrateur remet le dump **sans le lire**. Le chiffrement avec une clé détenue par l'utilisateur est une piste, à trancher dans le cahier des charges (complexité). | Réponse de Rudy à la question sur D18. |
+| D20 | **Anti force brute** : nombre d'essais de connexion limité (verrouillage temporaire, limitation par compte et par adresse, alertes à l'administrateur). | Exigence de Rudy. Les passkeys réduisent le risque mais ne le suppriment pas (page d'invitation, récupération de compte). |
+| D21 | Interface : **navigation latérale** (barre à gauche sur ordinateur, barre du bas sur mobile). Maquettes validées dans leur organisation ; couleurs provisoires. | Validé par Rudy le 2026-12-03. |
+| D22 | Le cahier des charges est écrit **pour un agent qui code et pour garder une trace**, pas pour être lu par Rudy : précis, structuré, testable, sans prose. | Demande de Rudy. |
+| D23 | Contenu du cahier des charges : **tous les processus**, décrits **un par un dans l'ordre logique** (connexion d'abord), puis l'évolution client : V0 socle, connexion et comptes, drive, galerie, administration, sauvegardes, mobile. Chaque processus donne des exigences numérotées avec un critère de test. | Demande de Rudy. Servira ensuite aux issues, puis aux BPMN. |
+| D24 | **Les diagrammes BPMN sont faits avant les issues**, pour voir l'évolution et la couverture des processus. Les issues sont ensuite créées d'après le cahier (16 issues, voir ordre dans la session) avec le découpage laissé à Claude. | Demande de Rudy, 2026-12-03. |
+| D25 | **Tests : toute l'application est couverte** (tous les fichiers, toutes les lignes), seuil bloquant en CI (EX-TRA-14). | Demande de Rudy. |
+| D26 | Copie hors site provisoire : restic vers **merlin** (portable de Rudy, qui voyage), avec alerte e-mail après 14 jours sans copie (EX-SAU-07). Cible : le Pi ou le NAS sur un second site après le déménagement (Q7, Q8). Doublons : aucune gestion (EX-DRI-05). Même nom : fenêtre de choix (EX-DRI-02). Corbeille 30 jours, session 30 jours / 7 jours d'inactivité. | Validé par Rudy le 2026-12-03. |
 | D11 | **Sauvegarde automatique : on commence par l'envoi manuel**, on verra plus tard. Usage personnel d'abord. | Répond à Q5 pour la V1 et la V2. |
 | D12 | Yugo est un **service à part** : pas d'API, de clés ni de code partagés avec abflow ou abview. abflow continue de servir abview. | Ne pas mélanger les outils et les services. |
 | D13 | Yugo est un **« drive »** : chaque utilisateur a son compte, crée ses dossiers comme il veut, envoie **tout type de fichier** (photos, vidéos, documents), les prévisualise et les lit dans l'application. La **galerie** est une vue qui rassemble ses photos et vidéos de tous ses dossiers. | Expérience de type Google Drive, avec galerie en plus. |
@@ -43,6 +51,18 @@ Journal des décisions, de la plus récente à la plus ancienne. Une décision n
 | Q4 | Pocket ID hébergé sur le Pi (un service de plus) ? | Mémoire du Pi : 4 Go partagés avec environ 17 sites. |
 | Q5 | Sauvegarde automatique (V3), à décider plus tard (voir D11) : une PWA ne peut pas lire la photothèque en arrière-plan, surtout sur iPhone. | Piste : enveloppe native Capacitor réutilisant le code Vue (à vérifier). Flutter et React Native ne sont plus retenus par défaut. |
 | Q6 | Exposition : publique (`*.rxdy.fr` pointe déjà sur le Pi) ou Tailscale seul ? | Tailscale seul impose de l'installer chez chaque membre de la famille. |
+| Q7 | Déménagement de Rudy plus tard : le Pi sera un **serveur distant**. Il peut devenir la destination hors site (restic via Tailscale) pendant que le NAS devient le serveur principal. | Voir EX-SAU-02. Impacts : IP publique et DNS des sites du Pi, si le Pi change de lieu. |
+| Q8 | Date du déménagement, lieu du Pi, qui l'héberge, SSD pour les sauvegardes. En attendant : copie hors site provisoire à choisir avant d'ouvrir à la famille. | Destination retenue : un second site à soi (option 3, validée par Rudy le 2026-12-03). |
+
+## Reprise de la session (après `/clear`)
+
+État au 2026-12-03 : dépôt `Rxdy/yugo` créé (public, AGPL-3.0, branches `main`, `dev`, `staging`). Ce fichier et `ANALYSE.md` sont à jour mais **pas encore poussés** (modifications locales sur `main`). Maquettes : canevas Claude privé « Yugo maquettes ». Images de référence de Yugo (T3) pas encore fournies.
+
+Prochaines étapes, dans l'ordre :
+1. Fait : `docs/cahier-des-charges.md` rédigé, validé par `conseiller`, relu par `relecteur`, corrigé (branche `docs/cahier-des-charges`).
+2. **Diagrammes BPMN avec le skill `bpmn`, avant les issues** (D24).
+3. Préparer les issues (16, voir cahier ; texte validé par Rudy avant publication) : socle `bam` d'abord, puis essai Pocket ID, puis une issue par processus.
+4. Pousser les documents sur GitHub via une branche `docs/...` et une PR vers `dev` (jamais de push direct, voir D7).
 
 ## Chantier séparé
 

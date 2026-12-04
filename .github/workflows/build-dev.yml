@@ -127,7 +127,7 @@ jobs:
           jq -s --arg c "${{ github.sha }}" --arg d "$(date -u +%FT%TZ)" \
             '{commit: $c, date: $d, services: (add)}' digest-*.json > manifeste.json
           cat manifeste.json
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@v2
       # Le tag `dev` suit le dernier commit construit. oras retague sans réécrire : `image:dev` a exactement
       # le digest du manifeste (imagetools create fabriquerait un nouvel index, donc un autre digest).
       - name: Poser le tag dev sur les images

@@ -28,8 +28,8 @@
     <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t1" name="Dumper la base : 14 quotidiens, 8 hebdomadaires"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-01 — modèle abatelier/scripts/backup.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux1</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux2</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t2" name="Sauvegarder les fichiers en incrémental dédupliqué"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-01 — restic [à confirmer] ; volume ≈ 1× l’original après 3 jours sans changement.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux2</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux3</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:exclusiveGateway id="P17_sauvegarde_quotidienne_v1" name="Base et fichiers sauvegardés ?"><bpmn:incoming>P17_sauvegarde_quotidienne_flux3</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux4</bpmn:outgoing><bpmn:outgoing>P17_sauvegarde_quotidienne_flux5</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t6" name="Copier sur un second support local"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-02 — 2 supports ; la copie hors site est dans copie-hors-site.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux4</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux6</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t3" name="Chiffrer avec une clé hors du support sauvegardé"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-06 — acme.json et configuration inclus ; clé sauvegardée ailleurs.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux6</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux7</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t6" name="Copier sur un second support local"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-02 — 2 supports ; la copie hors site est dans copie-hors-site.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux6</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux7</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t3" name="Chiffrer avec une clé hors du support sauvegardé"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-06 — acme.json et configuration inclus ; clé sauvegardée ailleurs.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux4</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux6</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:serviceTask id="P17_sauvegarde_quotidienne_t4" name="Restaurer en base temporaire et comparer un échantillon"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-03 — verify automatique, échec visible.</bpmn:documentation><bpmn:incoming>P17_sauvegarde_quotidienne_flux7</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux8</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:exclusiveGateway id="P17_sauvegarde_quotidienne_v" name="Vérification réussie ?"><bpmn:incoming>P17_sauvegarde_quotidienne_flux8</bpmn:incoming><bpmn:outgoing>P17_sauvegarde_quotidienne_flux9</bpmn:outgoing><bpmn:outgoing>P17_sauvegarde_quotidienne_flux10</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:endEvent id="P17_sauvegarde_quotidienne_f1" name="Sauvegarde valide"><bpmn:incoming>P17_sauvegarde_quotidienne_flux9</bpmn:incoming></bpmn:endEvent>
@@ -39,10 +39,10 @@
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux1" sourceRef="P17_sauvegarde_quotidienne_d" targetRef="P17_sauvegarde_quotidienne_t1" />
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux2" sourceRef="P17_sauvegarde_quotidienne_t1" targetRef="P17_sauvegarde_quotidienne_t2" />
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux3" sourceRef="P17_sauvegarde_quotidienne_t2" targetRef="P17_sauvegarde_quotidienne_v1" />
-    <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux4" name="Oui" sourceRef="P17_sauvegarde_quotidienne_v1" targetRef="P17_sauvegarde_quotidienne_t6" />
+    <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux4" name="Oui" sourceRef="P17_sauvegarde_quotidienne_v1" targetRef="P17_sauvegarde_quotidienne_t3" />
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux5" name="Non" sourceRef="P17_sauvegarde_quotidienne_v1" targetRef="P17_sauvegarde_quotidienne_gj1" />
-    <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux6" sourceRef="P17_sauvegarde_quotidienne_t6" targetRef="P17_sauvegarde_quotidienne_t3" />
-    <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux7" sourceRef="P17_sauvegarde_quotidienne_t3" targetRef="P17_sauvegarde_quotidienne_t4" />
+    <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux6" sourceRef="P17_sauvegarde_quotidienne_t3" targetRef="P17_sauvegarde_quotidienne_t6" />
+    <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux7" sourceRef="P17_sauvegarde_quotidienne_t6" targetRef="P17_sauvegarde_quotidienne_t4" />
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux8" sourceRef="P17_sauvegarde_quotidienne_t4" targetRef="P17_sauvegarde_quotidienne_v" />
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux9" name="Oui" sourceRef="P17_sauvegarde_quotidienne_v" targetRef="P17_sauvegarde_quotidienne_f1" />
     <bpmn:sequenceFlow id="P17_sauvegarde_quotidienne_flux10" name="Non" sourceRef="P17_sauvegarde_quotidienne_v" targetRef="P17_sauvegarde_quotidienne_gj1" />
@@ -77,10 +77,10 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P17_sauvegarde_quotidienne_t6_di" bpmnElement="P17_sauvegarde_quotidienne_t6" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
-        <dc:Bounds x="900" y="60" width="150" height="80" />
+        <dc:Bounds x="1090" y="60" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P17_sauvegarde_quotidienne_t3_di" bpmnElement="P17_sauvegarde_quotidienne_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
-        <dc:Bounds x="1090" y="60" width="150" height="80" />
+        <dc:Bounds x="900" y="60" width="150" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P17_sauvegarde_quotidienne_t4_di" bpmnElement="P17_sauvegarde_quotidienne_t4" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
         <dc:Bounds x="1280" y="60" width="150" height="80" />

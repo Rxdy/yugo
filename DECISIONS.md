@@ -60,7 +60,7 @@ Journal des décisions, de la plus récente à la plus ancienne. Une décision n
 
 Prochaines étapes, dans l'ordre :
 1. Fait : `docs/cahier-des-charges.md` rédigé, validé par `conseiller`, relu par `relecteur`, corrigé (branche `docs/cahier-des-charges`).
-2. Fait : diagrammes BPMN (25 processus, 119 étapes, tout « non implémenté ») dans `docs/bpmn/`, relus par `relecteur` (D24). Les EX-TRA-05, 07 et 13 n'ont pas d'étape propre ; EX-MOB-05, EX-EXP-05 et EX-GAL-08 (V3, V4) ne sont pas dessinées.
+2. Fait : diagrammes BPMN (25 processus, 120 étapes, tout « non implémenté ») dans `docs/bpmn/`, relus par `relecteur` (D24). Les EX-TRA-01, 05, 06, 07 et 13 n'ont pas d'étape propre (citées par `livraison` ou portées par les autres) ; EX-MOB-05, EX-EXP-05 et EX-GAL-08 (V3, V4) ne sont pas dessinées.
 3. Préparer les issues (16, voir cahier ; texte validé par Rudy avant publication) : socle `bam` d'abord, puis essai Pocket ID, puis une issue par processus.
 4. Pousser les documents sur GitHub via une branche `docs/...` et une PR vers `dev` (jamais de push direct, voir D7).
 

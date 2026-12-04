@@ -1,7 +1,8 @@
 // Processus de Yugo, tirés de docs/cahier-des-charges.md (chapitre 2). Source des diagrammes BPMN (D24).
 //
 // Nœud : [id, type, voie, colonne, ligne, libellé, couverture, précision]
-// Précision : « Vn · NIVEAU · EX-… — détail ». Chaque EX a une seule étape propriétaire ; les autres le citent « voir ».
+// Précision : « Vn · NIVEAU · EX-… — détail ». Le préfixe Vn est la version de l'étape ; une exigence citée avec « voir » garde sa version du cahier.
+// Une exigence peut être portée par plusieurs étapes d'un même processus ; entre deux processus, une seule la porte et l'autre la cite « voir ».
 // Couverture : tout est « manque » tant que rien n'est codé. Une étape jouée hors code Yugo (Pocket ID, SMTP, geste humain)
 // passe à « ok » quand elle est configurée, documentée et testée.
 // Les exigences V3 et V4 (EX-MOB-05, EX-EXP-05, EX-GAL-08) ne sont pas dessinées : hors périmètre des versions V0 à V2.
@@ -57,7 +58,7 @@ export const PROCESSUS = [
       ['t4', 'auto', 'mail', 5, 0, 'Envoyer l’e-mail d’invitation', M, 'V0 · MUST · EX-CPT-02 — renvoie vers le parcours de première passkey.'],
       ['t5', 'auto', 'sys', 3, 1, 'Refuser la création (401 ou 403)', M, 'V0 · MUST · EX-CPT-01 — anonyme 401, non admin 403, avant toute action.'],
       ['f1', 'fin', 'user', 6, 0, 'Invitation reçue'],
-      ['f2', 'fin', 'user', 4, 1, 'Compte non créé'],
+      ['f2', 'fin', 'admin', 4, 1, 'Compte non créé'],
     ],
     flux: [['d', 't1'], ['t1', 'v'], ['v', 't2', 'Oui'], ['v', 't5', 'Non'], ['t2', 't3'], ['t3', 't4'], ['t4', 'f1'], ['t5', 'f2']],
   },
@@ -138,7 +139,7 @@ export const PROCESSUS = [
       ['t1', 'auto', 'sys', 1, 0, 'Lire la session et le rôle en base', M, 'V0 · MUST · EX-CON-06 — le rôle n’est jamais lu dans un jeton du client.'],
       ['v1', 'choix', 'sys', 2, 0, ''],
       ['v2', 'choix', 'sys', 3, 0, ''],
-      ['t2', 'auto', 'sys', 4, 0, 'Traiter la requête', M, 'V0 · MUST · voir EX-TRA-09 pour l’accès aux fichiers.'],
+      ['t2', 'auto', 'sys', 4, 0, 'Traiter la requête', M, 'V0 · MUST · EX-CON-06 — l’accès aux fichiers (404 sur l’élément d’autrui) est vérifié par EX-TRA-09, en V1.'],
       ['f1', 'fin', 'user', 5, 0, 'Requête traitée'],
       ['t3', 'auto', 'oidc', 4, 1, 'Confirmer que le sujet existe', M, 'V1 · MUST · EX-CON-07, EX-ADM-04 — au plus toutes les 24 h ; désynchronisation avec Pocket ID : compte désactivé, jamais de réattribution à un autre sujet.'],
       ['v3', 'choix', 'sys', 5, 1, ''],
@@ -166,7 +167,7 @@ export const PROCESSUS = [
     noeuds: [
       ['d', 'debut', 'user', 0, 0, 'Perdre l’accès à toutes ses passkeys'],
       ['t1', 'saisie', 'user', 1, 0, 'Prévenir l’administrateur', M, 'V0 · MUST · EX-REC-02.'],
-      ['t2', 'saisie', 'admin', 2, 0, 'Faire générer un code d’accès unique de 24 h', M, 'V0 · MUST · EX-REC-02 — [à confirmer] capacités de Pocket ID ; l’admin ne voit jamais le code. Admin perdu : EX-REC-05 (manuel, répété avant V1).'],
+      ['t2', 'saisie', 'admin', 2, 0, 'Faire générer un code d’accès unique de 24 h', M, 'V0 · MUST · EX-REC-02 — [à confirmer] capacités de Pocket ID ; l’admin ne voit jamais le code. V0 · MUST · EX-REC-05 — si c’est l’admin qui perd son accès : procédure manuelle documentée, répétée une fois avant V1.'],
       ['t3', 'auto', 'oidc', 3, 0, 'Envoyer le code à l’e-mail du compte', M, 'V0 · MUST · EX-REC-02 — hors code Yugo.'],
       ['v', 'choix', 'oidc', 4, 0, ''],
       ['t4', 'saisie', 'user', 5, 0, 'Enregistrer une nouvelle passkey chez Pocket ID', M, 'V0 · MUST · EX-REC-02.'],
@@ -185,13 +186,13 @@ export const PROCESSUS = [
     titre: 'Envoyer un fichier',
     resume: 'Du choix du fichier à son rangement vérifié, avec quota et reprise (P6).',
     voies: ['user', 'sys'],
-    questions: { v1: 'Quota suffisant ?', v2: 'Nom déjà pris ?', v4: 'Envoi annulé ?' },
+    questions: { v1: 'Fichier valide et quota suffisant ?', v2: 'Nom déjà pris ?', v4: 'Envoi annulé ?' },
     noeuds: [
       ['d', 'debut', 'user', 0, 0, 'Envoyer un fichier'],
       ['t1', 'saisie', 'user', 1, 0, 'Choisir un fichier et un dossier', M, 'V1 · MUST · EX-DRI-02 — tout type de fichier.'],
-      ['v1', 'choix', 'sys', 2, 0, ''],
-      ['t2', 'auto', 'sys', 3, 0, 'Réserver le quota, valider type, taille et nom', M, 'V1 · MUST · EX-DRI-06, EX-TRA-11, EX-TRA-12 — signature réelle, nom généré par le serveur, noms Unicode NFC.'],
-      ['t3', 'auto', 'sys', 3, 2, 'Refuser : lecture et suppression seules', M, 'V1 · MUST · EX-DRI-06 — deux envois parallèles : un seul réussit.'],
+      ['t2', 'auto', 'sys', 2, 0, 'Valider type, taille et nom, puis réserver le quota', M, 'V1 · MUST · EX-DRI-06, EX-TRA-11, EX-TRA-12 — signature réelle, taille maximale configurée, nom généré par le serveur, noms Unicode NFC.'],
+      ['v1', 'choix', 'sys', 3, 0, ''],
+      ['t3', 'auto', 'sys', 3, 2, 'Refuser et libérer la réservation', M, 'V1 · MUST · EX-DRI-06, EX-TRA-11, EX-TRA-12 — quota dépassé (lecture et suppression seules) ou fichier invalide ; deux envois parallèles : un seul réussit.'],
       ['f2', 'fin', 'sys', 4, 2, 'Envoi refusé'],
       ['v2', 'choix', 'sys', 4, 0, ''],
       ['t4', 'saisie', 'user', 5, 1, 'Choisir Remplacer ou Garder les deux, ou Annuler', M, 'V1 · MUST · EX-DRI-02 — [à confirmer] ; jamais d’écrasement silencieux ; l’ancienne version va à la corbeille.'],
@@ -202,8 +203,8 @@ export const PROCESSUS = [
       ['f4', 'fin', 'user', 8, 1, 'Envoi annulé'],
     ],
     flux: [
-      ['d', 't1'], ['t1', 'v1'], ['v1', 't2', 'Oui'], ['v1', 't3', 'Non'], ['t3', 'f2'],
-      ['t2', 'v2'], ['v2', 't5', 'Non'], ['v2', 't4', 'Oui'], ['t4', 'v4'],
+      ['d', 't1'], ['t1', 't2'], ['t2', 'v1'], ['v1', 'v2', 'Oui'], ['v1', 't3', 'Non'], ['t3', 'f2'],
+      ['v2', 't5', 'Non'], ['v2', 't4', 'Oui'], ['t4', 'v4'],
       ['v4', 't5', 'Non'], ['v4', 't8', 'Oui'], ['t5', 'f1'], ['t8', 'f4'],
     ],
   },
@@ -220,11 +221,11 @@ export const PROCESSUS = [
       ['t1', 'auto', 'sys', 1, 0, 'Écrire les morceaux sans charger le fichier en mémoire', M, 'V1 · MUST · EX-DRI-03 — protocole type tus ; coupure à 50 % : reprise sans renvoyer l’acquis ; mobile : voir mobile-envoi (EX-MOB-02).'],
       ['v1', 'choix', 'sys', 2, 0, ''],
       ['v2', 'choix', 'sys', 3, 0, ''],
-      ['t3', 'auto', 'sys', 4, 0, 'Enregistrer, compter le quota et lancer l’aperçu', M, 'V1 · MUST · EX-DRI-04, EX-DRI-05 — aucune gestion des doublons, chaque envoi crée un fichier distinct, plein poids dans le quota.'],
+      ['t3', 'auto', 'sys', 4, 0, 'Enregistrer, confirmer le quota réservé et lancer l’aperçu', M, 'V1 · MUST · EX-DRI-04, EX-DRI-05 — aucune gestion des doublons, chaque envoi crée un fichier distinct, plein poids dans le quota (déjà réservé à l’envoi, jamais compté deux fois).'],
       ['f1', 'fin', 'sys', 5, 0, 'Fichier rangé'],
-      ['t4', 'auto', 'sys', 4, 1, 'Garder les morceaux 24 h pour reprendre', M, 'V1 · MUST · EX-DRI-03, EX-DRI-04 — fichier tronqué jamais visible ; morceaux purgés après 24 h.'],
+      ['t4', 'auto', 'sys', 4, 1, 'Garder les morceaux 24 h pour reprendre', M, 'V1 · MUST · EX-DRI-03, EX-DRI-04 — fichier tronqué jamais visible ; morceaux purgés après 24 h, quota réservé libéré à la purge (EX-DRI-06).'],
       ['f3', 'fin', 'sys', 5, 1, 'Envoi à reprendre'],
-      ['t2', 'auto', 'sys', 3, 2, 'Purger le partiel et alerter l’admin', M, 'V1 · MUST · EX-DRI-07 — distinct du quota : message explicite, aucun fichier partiel conservé.'],
+      ['t2', 'auto', 'sys', 3, 2, 'Purger le partiel, libérer le quota réservé et alerter l’admin', M, 'V1 · MUST · EX-DRI-07, EX-DRI-06 — distinct du quota : message explicite, aucun fichier partiel conservé, réservation libérée.'],
       ['f2', 'fin', 'sys', 4, 2, 'Envoi échoué'],
     ],
     flux: [
@@ -360,16 +361,20 @@ export const PROCESSUS = [
     titre: 'Supprimer un compte',
     resume: 'Export proposé d’abord, puis effacement et purge des sauvegardes (P8).',
     voies: ['admin', 'sys'],
+    questions: { v: 'Appelant admin et suppression confirmée ?' },
     noeuds: [
       ['d', 'debut', 'admin', 0, 0, 'Supprimer un compte'],
       ['t1', 'saisie', 'admin', 1, 0, 'Demander la suppression et confirmer explicitement', M, 'V1 · MUST · EX-ADM-03 — confirmation explicite.'],
-      ['t2', 'auto', 'sys', 2, 0, 'Produire l’export et envoyer le lien à l’utilisateur', M, 'V1 · MUST · voir dump-admin (EX-EXP-02) ; le lien est envoyé même si le compte est désactivé.'],
-      ['t3', 'auto', 'sys', 3, 0, 'Attendre le téléchargement ou l’expiration du lien (7 jours)', M, 'V1 · MUST · EX-ADM-03 — export proposé d’abord ; l’utilisateur télécharge comme dans dump-admin ; sans téléchargement, la suppression suit l’expiration du lien.'],
-      ['t4', 'auto', 'sys', 4, 0, 'Révoquer les sessions, effacer les données, délier le sujet', M, 'V1 · MUST · EX-ADM-03 — fichiers absents du disque ; sujet Pocket ID délié.'],
-      ['t5', 'auto', 'sys', 5, 0, 'Purger les sauvegardes selon la rétention, afficher le délai', M, 'V1 · MUST · EX-ADM-03.'],
-      ['f1', 'fin', 'admin', 6, 0, 'Compte supprimé'],
+      ['v', 'choix', 'sys', 2, 0, ''],
+      ['t6', 'auto', 'sys', 3, 1, 'Refuser (401, 403 ou confirmation absente)', M, 'V1 · MUST · EX-ADM-03, EX-ADM-01 — anonyme 401, non admin 403, avant toute action ; rien n’est supprimé.'],
+      ['f2', 'fin', 'admin', 4, 1, 'Compte conservé'],
+      ['t2', 'auto', 'sys', 4, 0, 'Produire l’export et envoyer le lien à l’utilisateur', M, 'V1 · MUST · voir dump-admin (EX-EXP-02) ; le lien est envoyé même si le compte est désactivé.'],
+      ['t3', 'auto', 'sys', 5, 0, 'Attendre le téléchargement ou l’expiration du lien (7 jours)', M, 'V1 · MUST · EX-ADM-03 — export proposé d’abord ; l’utilisateur télécharge comme dans dump-admin ; sans téléchargement, la suppression suit l’expiration du lien.'],
+      ['t4', 'auto', 'sys', 6, 0, 'Révoquer les sessions, effacer les données, délier le sujet', M, 'V1 · MUST · EX-ADM-03 — fichiers absents du disque ; sujet Pocket ID délié.'],
+      ['t5', 'auto', 'sys', 7, 0, 'Purger les sauvegardes selon la rétention, afficher le délai', M, 'V1 · MUST · EX-ADM-03.'],
+      ['f1', 'fin', 'admin', 8, 0, 'Compte supprimé'],
     ],
-    flux: [['d', 't1'], ['t1', 't2'], ['t2', 't3'], ['t3', 't4'], ['t4', 't5'], ['t5', 'f1']],
+    flux: [['d', 't1'], ['t1', 'v'], ['v', 't2', 'Oui'], ['v', 't6', 'Non'], ['t6', 'f2'], ['t2', 't3'], ['t3', 't4'], ['t4', 't5'], ['t5', 'f1']],
   },
 
   // P9 : sauvegarde quotidienne
@@ -384,15 +389,15 @@ export const PROCESSUS = [
       ['t1', 'auto', 'sys', 1, 0, 'Dumper la base : 14 quotidiens, 8 hebdomadaires', M, 'V1 · MUST · EX-SAU-01 — modèle abatelier/scripts/backup.'],
       ['t2', 'auto', 'sys', 2, 0, 'Sauvegarder les fichiers en incrémental dédupliqué', M, 'V1 · MUST · EX-SAU-01 — restic [à confirmer] ; volume ≈ 1× l’original après 3 jours sans changement.'],
       ['v1', 'choix', 'sys', 3, 0, ''],
-      ['t6', 'auto', 'sys', 4, 0, 'Copier sur un second support local', M, 'V1 · MUST · EX-SAU-02 — 2 supports ; la copie hors site est dans copie-hors-site.'],
-      ['t3', 'auto', 'sys', 5, 0, 'Chiffrer avec une clé hors du support sauvegardé', M, 'V1 · MUST · EX-SAU-06 — acme.json et configuration inclus ; clé sauvegardée ailleurs.'],
+      ['t6', 'auto', 'sys', 5, 0, 'Copier sur un second support local', M, 'V1 · MUST · EX-SAU-02 — 2 supports ; la copie hors site est dans copie-hors-site.'],
+      ['t3', 'auto', 'sys', 4, 0, 'Chiffrer avec une clé hors du support sauvegardé', M, 'V1 · MUST · EX-SAU-06 — acme.json et configuration inclus ; clé sauvegardée ailleurs.'],
       ['t4', 'auto', 'sys', 6, 0, 'Restaurer en base temporaire et comparer un échantillon', M, 'V1 · MUST · EX-SAU-03 — verify automatique, échec visible.'],
       ['v', 'choix', 'sys', 7, 0, ''],
       ['f1', 'fin', 'sys', 8, 0, 'Sauvegarde valide'],
       ['t5', 'auto', 'sys', 8, 1, 'Alerter l’admin par e-mail', M, 'V1 · MUST · EX-SUP-04 — dump, restic ou verify échoué.'],
       ['f2', 'fin', 'admin', 9, 1, 'Échec connu de l’admin'],
     ],
-    flux: [['d', 't1'], ['t1', 't2'], ['t2', 'v1'], ['v1', 't6', 'Oui'], ['v1', 't5', 'Non'], ['t6', 't3'], ['t3', 't4'], ['t4', 'v'], ['v', 'f1', 'Oui'], ['v', 't5', 'Non'], ['t5', 'f2']],
+    flux: [['d', 't1'], ['t1', 't2'], ['t2', 'v1'], ['v1', 't3', 'Oui'], ['v1', 't5', 'Non'], ['t3', 't6'], ['t6', 't4'], ['t4', 'v'], ['v', 'f1', 'Oui'], ['v', 't5', 'Non'], ['t5', 'f2']],
   },
 
   // P9 : copie hors site

@@ -1,11 +1,11 @@
 {
   "date": "2026-12-04",
   "processus": 25,
-  "etapes": 119,
+  "etapes": 120,
   "couverture": {
     "ok": 0,
     "partiel": 0,
-    "manque": 119,
+    "manque": 120,
     "hors": 0
   },
   "sections": {
@@ -183,10 +183,10 @@
       "id": "suppression-compte",
       "titre": "Supprimer un compte",
       "section": "non-implemente",
-      "etapes": 5,
+      "etapes": 6,
       "ok": 0,
       "partiel": 0,
-      "manque": 5,
+      "manque": 6,
       "hors": 0,
       "avancement": 0
     },

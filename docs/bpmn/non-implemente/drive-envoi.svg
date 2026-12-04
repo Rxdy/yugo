@@ -10,11 +10,11 @@
 <text transform="translate(89,160) rotate(-90)" text-anchor="middle" font-size="12" fill="#22242a">Utilisateur</text>
 <text transform="translate(89,460) rotate(-90)" text-anchor="middle" font-size="12" fill="#22242a">Yugo (automatique)</text>
 <polyline points="233,100 330,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
-<polyline points="480,100 545,100 545,340 570,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
-<polyline points="620,340 710,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
-<polyline points="595,365 595,580 710,580" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="480,100 495,100 495,340 520,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="670,340 760,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="810,340 950,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="785,365 785,518 785,518 785,540" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
 <polyline points="860,580 957,580" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
-<polyline points="860,340 950,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
 <polyline points="1000,340 1520,340" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
 <polyline points="975,315 975,220 1090,220" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
 <polyline points="1240,220 1330,220" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
@@ -28,15 +28,15 @@
 <rect x="330" y="60" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
 <g transform="translate(338,66)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="4.5" r="3"/><path d="M1.5 14c0-5 11-5 11 0z"/></g>
 <text x="405" y="96" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="405" dy="0">Choisir un fichier</tspan><tspan x="405" dy="14.2">et un dossier</tspan></text>
-<polygon points="595,315 620,340 595,365 570,340" fill="#fff" stroke="#22242a" stroke-width="2"/>
-<g stroke="#22242a" stroke-width="3.2" fill="none"><path d="M588,333L602,347M602,333L588,347"/></g>
-<text x="650.5" y="308" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="650.5" dy="0">Quota suffisant</tspan><tspan x="650.5" dy="13">?</tspan></text>
-<rect x="710" y="300" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
-<g transform="translate(718,306)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
-<text x="785" y="334.2" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="785" dy="0">Réserver le quota,</tspan><tspan x="785" dy="14.2">valider type, taille</tspan><tspan x="785" dy="14.2">et nom</tspan></text>
+<rect x="520" y="300" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(528,306)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="595" y="334.2" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="595" dy="0">Valider type, taille</tspan><tspan x="595" dy="14.2">et nom, puis</tspan><tspan x="595" dy="14.2">réserver le quota</tspan></text>
+<polygon points="785,315 810,340 785,365 760,340" fill="#fff" stroke="#22242a" stroke-width="2"/>
+<g stroke="#22242a" stroke-width="3.2" fill="none"><path d="M778,333L792,347M792,333L778,347"/></g>
+<text x="728" y="295" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="728" dy="0">Fichier valide</tspan><tspan x="728" dy="13">et quota</tspan><tspan x="728" dy="13">suffisant ?</tspan></text>
 <rect x="710" y="540" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
 <g transform="translate(718,546)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
-<text x="785" y="576" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="785" dy="0">Refuser : lecture et</tspan><tspan x="785" dy="14.2">suppression seules</tspan></text>
+<text x="785" y="576" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="785" dy="0">Refuser et libérer</tspan><tspan x="785" dy="14.2">la réservation</tspan></text>
 <circle cx="975" cy="580" r="18" fill="#d9534f" stroke="#8e1f1b" stroke-width="4"/>
 <text x="975" y="613" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="975" dy="0">Envoi refusé</tspan></text>
 <polygon points="975,315 1000,340 975,365 950,340" fill="#fff" stroke="#22242a" stroke-width="2"/>
@@ -60,8 +60,8 @@
 <text x="1925" y="196" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="1925" dy="0">Envoi annulé</tspan></text>
 <polygon points="1545,315 1570,340 1545,365 1520,340" fill="#fff" stroke="#22242a" stroke-width="2"/>
 <g stroke="#22242a" stroke-width="3.2" fill="none"><path d="M1538,333L1552,347M1552,333L1538,347"/></g>
-<text x="638.5" y="332" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="638.5" dy="0">Oui</tspan></text>
-<text x="611.5" y="382" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="611.5" dy="0">Non</tspan></text>
+<text x="828.5" y="332" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="828.5" dy="0">Oui</tspan></text>
+<text x="801.5" y="382" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="801.5" dy="0">Non</tspan></text>
 <text x="1018.5" y="332" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="1018.5" dy="0">Non</tspan></text>
 <text x="991.5" y="303" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="991.5" dy="0">Oui</tspan></text>
 <text x="1371.5" y="262" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="1371.5" dy="0">Non</tspan></text>

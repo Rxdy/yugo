@@ -2,7 +2,7 @@
 
 > Généré par le skill `bpmn` (`generer.mjs`). Ne pas modifier à la main : changer le fichier de processus puis régénérer.
 
-Au 2026-12-04 : 25 processus, 119 étapes. **0 % du périmètre est fait**, 0 % partiel.
+Au 2026-12-04 : 25 processus, 120 étapes. **0 % du périmètre est fait**, 0 % partiel.
 
 ## Étapes
 
@@ -10,9 +10,9 @@ Au 2026-12-04 : 25 processus, 119 étapes. **0 % du périmètre est fait**, 0 % 
 |---|---|---|
 | Fait | 0 | 0 % |
 | Partiel | 0 | 0 % |
-| Non implémenté | 119 | 100 % |
+| Non implémenté | 120 | 100 % |
 | Hors périmètre | 0 | 0 % |
-| **Total** | **119** | |
+| **Total** | **120** | |
 
 ## Schémas par section
 
@@ -41,7 +41,7 @@ Au 2026-12-04 : 25 processus, 119 étapes. **0 % du périmètre est fait**, 0 % 
 | [Générer miniatures et aperçus](non-implemente/generation-derives.svg) | Non implémenté | 5 | 0 | 0 | 5 | 0 % |
 | [Parcourir la galerie](non-implemente/galerie.svg) | Non implémenté | 5 | 0 | 0 | 5 | 0 % |
 | [Gérer les comptes sans voir le contenu](non-implemente/administration.svg) | Non implémenté | 5 | 0 | 0 | 5 | 0 % |
-| [Supprimer un compte](non-implemente/suppression-compte.svg) | Non implémenté | 5 | 0 | 0 | 5 | 0 % |
+| [Supprimer un compte](non-implemente/suppression-compte.svg) | Non implémenté | 6 | 0 | 0 | 6 | 0 % |
 | [Sauvegarder chaque jour et vérifier](non-implemente/sauvegarde-quotidienne.svg) | Non implémenté | 6 | 0 | 0 | 6 | 0 % |
 | [Copier hors site vers merlin](non-implemente/copie-hors-site.svg) | Non implémenté | 4 | 0 | 0 | 4 | 0 % |
 | [Restaurer sur une machine vierge](non-implemente/restauration.svg) | Non implémenté | 5 | 0 | 0 | 5 | 0 % |
@@ -79,28 +79,28 @@ Au 2026-12-04 : 25 processus, 119 étapes. **0 % du périmètre est fait**, 0 % 
 - **Se déconnecter** : Se déconnecter ou déconnecter tous ses appareils (non implémenté) : V0 · MUST · EX-CON-03.
 - **Se déconnecter** : Détruire la session ou révoquer toutes les sessions listées (non implémenté) : V0 · MUST · EX-CON-03 — session révoquée : 401 immédiat.
 - **Vérifier la session à chaque requête** : Lire la session et le rôle en base (non implémenté) : V0 · MUST · EX-CON-06 — le rôle n’est jamais lu dans un jeton du client.
-- **Vérifier la session à chaque requête** : Traiter la requête (non implémenté) : V0 · MUST · voir EX-TRA-09 pour l’accès aux fichiers.
+- **Vérifier la session à chaque requête** : Traiter la requête (non implémenté) : V0 · MUST · EX-CON-06 — l’accès aux fichiers (404 sur l’élément d’autrui) est vérifié par EX-TRA-09, en V1.
 - **Vérifier la session à chaque requête** : Confirmer que le sujet existe (non implémenté) : V1 · MUST · EX-CON-07, EX-ADM-04 — au plus toutes les 24 h ; désynchronisation avec Pocket ID : compte désactivé, jamais de réattribution à un autre sujet.
 - **Vérifier la session à chaque requête** : Traiter la requête (non implémenté) : V1 · MUST · EX-CON-07.
 - **Vérifier la session à chaque requête** : Désactiver le compte, révoquer les sessions (non implémenté) : V1 · MUST · EX-CON-07 — voir connexion (EX-CON-04) pour la désactivation et deconnexion (EX-CON-03) pour la révocation.
 - **Vérifier la session à chaque requête** : Répondre 401 (non implémenté) : V0 · MUST · EX-CON-02 — session expirée, révoquée ou compte désactivé.
 - **Récupérer un compte** : Prévenir l’administrateur (non implémenté) : V0 · MUST · EX-REC-02.
-- **Récupérer un compte** : Faire générer un code d’accès unique de 24 h (non implémenté) : V0 · MUST · EX-REC-02 — [à confirmer] capacités de Pocket ID ; l’admin ne voit jamais le code. Admin perdu : EX-REC-05 (manuel, répété avant V1).
+- **Récupérer un compte** : Faire générer un code d’accès unique de 24 h (non implémenté) : V0 · MUST · EX-REC-02 — [à confirmer] capacités de Pocket ID ; l’admin ne voit jamais le code. V0 · MUST · EX-REC-05 — si c’est l’admin qui perd son accès : procédure manuelle documentée, répétée une fois avant V1.
 - **Récupérer un compte** : Envoyer le code à l’e-mail du compte (non implémenté) : V0 · MUST · EX-REC-02 — hors code Yugo.
 - **Récupérer un compte** : Enregistrer une nouvelle passkey chez Pocket ID (non implémenté) : V0 · MUST · EX-REC-02.
 - **Récupérer un compte** : Reconnaître le même sujet et révoquer les sessions (non implémenté) : V0 · MUST · EX-REC-03, EX-REC-04 — jamais d’autre sujet, aucune session ouverte au nom de l’utilisateur.
 - **Récupérer un compte** : Prévenir l’utilisateur par e-mail (non implémenté) : V0 · MUST · EX-REC-03.
 - **Récupérer un compte** : Refuser le code (non implémenté) : V0 · MUST · EX-REC-02 — code utilisé deux fois ou expiré.
 - **Envoyer un fichier** : Choisir un fichier et un dossier (non implémenté) : V1 · MUST · EX-DRI-02 — tout type de fichier.
-- **Envoyer un fichier** : Réserver le quota, valider type, taille et nom (non implémenté) : V1 · MUST · EX-DRI-06, EX-TRA-11, EX-TRA-12 — signature réelle, nom généré par le serveur, noms Unicode NFC.
-- **Envoyer un fichier** : Refuser : lecture et suppression seules (non implémenté) : V1 · MUST · EX-DRI-06 — deux envois parallèles : un seul réussit.
+- **Envoyer un fichier** : Valider type, taille et nom, puis réserver le quota (non implémenté) : V1 · MUST · EX-DRI-06, EX-TRA-11, EX-TRA-12 — signature réelle, taille maximale configurée, nom généré par le serveur, noms Unicode NFC.
+- **Envoyer un fichier** : Refuser et libérer la réservation (non implémenté) : V1 · MUST · EX-DRI-06, EX-TRA-11, EX-TRA-12 — quota dépassé (lecture et suppression seules) ou fichier invalide ; deux envois parallèles : un seul réussit.
 - **Envoyer un fichier** : Choisir Remplacer ou Garder les deux, ou Annuler (non implémenté) : V1 · MUST · EX-DRI-02 — [à confirmer] ; jamais d’écrasement silencieux ; l’ancienne version va à la corbeille.
 - **Envoyer un fichier** : Lancer l’envoi par morceaux (non implémenté) : V1 · MUST · voir drive-reception (EX-DRI-03).
 - **Envoyer un fichier** : Libérer le quota réservé (non implémenté) : V1 · MUST · EX-DRI-02, EX-DRI-06 — Annuler : rien n’est envoyé.
 - **Recevoir un fichier et vérifier son intégrité** : Écrire les morceaux sans charger le fichier en mémoire (non implémenté) : V1 · MUST · EX-DRI-03 — protocole type tus ; coupure à 50 % : reprise sans renvoyer l’acquis ; mobile : voir mobile-envoi (EX-MOB-02).
-- **Recevoir un fichier et vérifier son intégrité** : Enregistrer, compter le quota et lancer l’aperçu (non implémenté) : V1 · MUST · EX-DRI-04, EX-DRI-05 — aucune gestion des doublons, chaque envoi crée un fichier distinct, plein poids dans le quota.
-- **Recevoir un fichier et vérifier son intégrité** : Garder les morceaux 24 h pour reprendre (non implémenté) : V1 · MUST · EX-DRI-03, EX-DRI-04 — fichier tronqué jamais visible ; morceaux purgés après 24 h.
-- **Recevoir un fichier et vérifier son intégrité** : Purger le partiel et alerter l’admin (non implémenté) : V1 · MUST · EX-DRI-07 — distinct du quota : message explicite, aucun fichier partiel conservé.
+- **Recevoir un fichier et vérifier son intégrité** : Enregistrer, confirmer le quota réservé et lancer l’aperçu (non implémenté) : V1 · MUST · EX-DRI-04, EX-DRI-05 — aucune gestion des doublons, chaque envoi crée un fichier distinct, plein poids dans le quota (déjà réservé à l’envoi, jamais compté deux fois).
+- **Recevoir un fichier et vérifier son intégrité** : Garder les morceaux 24 h pour reprendre (non implémenté) : V1 · MUST · EX-DRI-03, EX-DRI-04 — fichier tronqué jamais visible ; morceaux purgés après 24 h, quota réservé libéré à la purge (EX-DRI-06).
+- **Recevoir un fichier et vérifier son intégrité** : Purger le partiel, libérer le quota réservé et alerter l’admin (non implémenté) : V1 · MUST · EX-DRI-07, EX-DRI-06 — distinct du quota : message explicite, aucun fichier partiel conservé, réservation libérée.
 - **Organiser ses dossiers** : Créer, renommer ou déplacer un dossier (non implémenté) : V1 · MUST · EX-DRI-01 — dossiers imbriqués librement.
 - **Organiser ses dossiers** : Appliquer le changement (non implémenté) : V1 · MUST · EX-DRI-01.
 - **Organiser ses dossiers** : Refuser le déplacement (non implémenté) : V1 · MUST · EX-DRI-01 — dans lui-même ou un descendant.
@@ -127,6 +127,7 @@ Au 2026-12-04 : 25 processus, 119 étapes. **0 % du périmètre est fait**, 0 % 
 - **Gérer les comptes sans voir le contenu** : Écrire la ligne du journal d’audit sans contenu (non implémenté) : V1 · MUST · EX-ADM-05 — qui, quoi, quand ; non modifiable depuis l’interface.
 - **Gérer les comptes sans voir le contenu** : Refuser (403) avant toute lecture (non implémenté) : V1 · MUST · EX-ADM-02 — contrôle d’autorisation d’abord ; voir invitation (EX-CPT-01).
 - **Supprimer un compte** : Demander la suppression et confirmer explicitement (non implémenté) : V1 · MUST · EX-ADM-03 — confirmation explicite.
+- **Supprimer un compte** : Refuser (401, 403 ou confirmation absente) (non implémenté) : V1 · MUST · EX-ADM-03, EX-ADM-01 — anonyme 401, non admin 403, avant toute action ; rien n’est supprimé.
 - **Supprimer un compte** : Produire l’export et envoyer le lien à l’utilisateur (non implémenté) : V1 · MUST · voir dump-admin (EX-EXP-02) ; le lien est envoyé même si le compte est désactivé.
 - **Supprimer un compte** : Attendre le téléchargement ou l’expiration du lien (7 jours) (non implémenté) : V1 · MUST · EX-ADM-03 — export proposé d’abord ; l’utilisateur télécharge comme dans dump-admin ; sans téléchargement, la suppression suit l’expiration du lien.
 - **Supprimer un compte** : Révoquer les sessions, effacer les données, délier le sujet (non implémenté) : V1 · MUST · EX-ADM-03 — fichiers absents du disque ; sujet Pocket ID délié.

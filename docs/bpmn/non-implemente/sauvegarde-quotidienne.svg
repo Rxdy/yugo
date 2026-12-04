@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 28 2224 562" width="2224" height="562" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Sauvegarder chaque jour et vérifier</title>
+<defs><marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22242a"/></marker></defs>
+<rect x="28" y="28" width="2224" height="562" fill="#fff"/>
+<g fill="none" stroke="#22242a" stroke-width="1.6"><rect x="40" y="40" width="2200" height="480"/><line x1="70" y1="40" x2="70" y2="520"/>
+<rect x="70" y="40" width="2170" height="240"/><line x1="100" y1="40" x2="100" y2="280"/>
+<rect x="70" y="280" width="2170" height="240"/><line x1="100" y1="280" x2="100" y2="520"/>
+</g>
+<text transform="translate(59,280) rotate(-90)" text-anchor="middle" font-size="13" fill="#22242a">Sauvegarder chaque jour et vérifier</text>
+<text transform="translate(89,160) rotate(-90)" text-anchor="middle" font-size="12" fill="#22242a">Yugo (automatique)</text>
+<text transform="translate(89,400) rotate(-90)" text-anchor="middle" font-size="12" fill="#22242a">Administrateur</text>
+<polyline points="233,100 330,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="480,100 520,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="670,100 760,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="810,100 900,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="785,125 785,220 1710,220" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="1050,100 1090,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="1240,100 1280,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="1430,100 1520,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="1570,100 1907,100" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="1545,125 1545,220 1710,220" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="2000,220 2072,220 2072,460 2097,460" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<polyline points="1760,220 1850,220" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#fleche)" stroke-linejoin="round"/>
+<circle cx="215" cy="100" r="18" fill="#43a763" stroke="#1b5e34" stroke-width="2"/>
+<text x="215" y="133" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="215" dy="0">Planification</tspan><tspan x="215" dy="13">quotidienne</tspan></text>
+<rect x="330" y="60" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(338,66)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="405" y="94.2" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="405" dy="0">Dumper la base : 14</tspan><tspan x="405" dy="14.2">quotidiens, 8</tspan><tspan x="405" dy="14.2">hebdomadaires</tspan></text>
+<rect x="520" y="60" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(528,66)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="595" y="93.4" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="595" dy="0">Sauvegarder les</tspan><tspan x="595" dy="13">fichiers en</tspan><tspan x="595" dy="13">incrémental dédupliqué</tspan></text>
+<polygon points="785,75 810,100 785,125 760,100" fill="#fff" stroke="#22242a" stroke-width="2"/>
+<g stroke="#22242a" stroke-width="3.2" fill="none"><path d="M778,93L792,107M792,93L778,107"/></g>
+<text x="728" y="55" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="728" dy="0">Base et fichiers</tspan><tspan x="728" dy="13">sauvegardés ?</tspan></text>
+<rect x="900" y="60" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(908,66)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="975" y="96" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="975" dy="0">Copier sur un second</tspan><tspan x="975" dy="14.2">support local</tspan></text>
+<rect x="1090" y="60" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(1098,66)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="1165" y="94.2" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="1165" dy="0">Chiffrer avec une</tspan><tspan x="1165" dy="14.2">clé hors du support</tspan><tspan x="1165" dy="14.2">sauvegardé</tspan></text>
+<rect x="1280" y="60" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(1288,66)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="1355" y="93.4" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="1355" dy="0">Restaurer en base</tspan><tspan x="1355" dy="13">temporaire et comparer</tspan><tspan x="1355" dy="13">un échantillon</tspan></text>
+<polygon points="1545,75 1570,100 1545,125 1520,100" fill="#fff" stroke="#22242a" stroke-width="2"/>
+<g stroke="#22242a" stroke-width="3.2" fill="none"><path d="M1538,93L1552,107M1552,93L1538,107"/></g>
+<text x="1488" y="55" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="1488" dy="0">Vérification</tspan><tspan x="1488" dy="13">réussie ?</tspan></text>
+<circle cx="1925" cy="100" r="18" fill="#d9534f" stroke="#8e1f1b" stroke-width="4"/>
+<text x="1925" y="133" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="1925" dy="0">Sauvegarde valide</tspan></text>
+<rect x="1850" y="180" width="150" height="80" rx="10" fill="#f9d3cf" stroke="#c62828" stroke-width="2"/>
+<g transform="translate(1858,186)" fill="none" stroke="#333" stroke-width="1.3"><circle cx="7" cy="7" r="3.8"/><circle cx="7" cy="7" r="1.4"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(0 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(45 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(90 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(135 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(180 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(225 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(270 7 7)"/><line x1="7" y1="0.6" x2="7" y2="2.4" transform="rotate(315 7 7)"/></g>
+<text x="1925" y="216" text-anchor="middle" font-size="12" fill="#22242a"><tspan x="1925" dy="0">Alerter l’admin par</tspan><tspan x="1925" dy="14.2">e-mail</tspan></text>
+<circle cx="2115" cy="460" r="18" fill="#d9534f" stroke="#8e1f1b" stroke-width="4"/>
+<text x="2115" y="493" text-anchor="middle" font-size="11" fill="#22242a"><tspan x="2115" dy="0">Échec connu de</tspan><tspan x="2115" dy="13">l’admin</tspan></text>
+<polygon points="1735,195 1760,220 1735,245 1710,220" fill="#fff" stroke="#22242a" stroke-width="2"/>
+<g stroke="#22242a" stroke-width="3.2" fill="none"><path d="M1728,213L1742,227M1742,213L1728,227"/></g>
+<text x="828.5" y="92" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="828.5" dy="0">Oui</tspan></text>
+<text x="801.5" y="142" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="801.5" dy="0">Non</tspan></text>
+<text x="1588.5" y="92" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="1588.5" dy="0">Oui</tspan></text>
+<text x="1561.5" y="142" text-anchor="middle" font-size="12" fill="#22242a" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan x="1561.5" dy="0">Non</tspan></text>
+<rect x="70" y="542" width="14" height="14" rx="3" fill="#d8f0dc" stroke="#2e7d32" stroke-width="1.6"/><text x="90" y="554" font-size="12" fill="#22242a">Fait</text>
+<rect x="140" y="542" width="14" height="14" rx="3" fill="#ffeccc" stroke="#b26a00" stroke-width="1.6"/><text x="160" y="554" font-size="12" fill="#22242a">Partiel</text>
+<rect x="231" y="542" width="14" height="14" rx="3" fill="#f9d3cf" stroke="#c62828" stroke-width="1.6"/><text x="251" y="554" font-size="12" fill="#22242a">Non implémenté</text>
+<rect x="371" y="542" width="14" height="14" rx="3" fill="#e8e8e8" stroke="#616161" stroke-width="1.6"/><text x="391" y="554" font-size="12" fill="#22242a">Hors périmètre</text>
+<circle cx="518" cy="549" r="7" fill="#43a763" stroke="#1b5e34" stroke-width="1.6"/><text x="531" y="554" font-size="12" fill="#22242a">Début</text>
+<circle cx="595" cy="549" r="7" fill="#d9534f" stroke="#8e1f1b" stroke-width="3"/><text x="608" y="554" font-size="12" fill="#22242a">Fin</text>
+</svg>

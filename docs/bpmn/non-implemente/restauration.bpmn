@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P19_restauration_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P19_restauration_collab">
+    <bpmn:participant id="P19_restauration_pool" name="Restaurer sur une machine vierge" processRef="P19_restauration" />
+  </bpmn:collaboration>
+  <bpmn:process id="P19_restauration" name="Restaurer sur une machine vierge" isExecutable="false">
+    <bpmn:documentation>Restauration complète prouvée avant d’ouvrir Yugo à la famille (P9).</bpmn:documentation>
+    <bpmn:laneSet id="P19_restauration_voies">
+      <bpmn:lane id="P19_restauration_voie_admin" name="Administrateur">
+        <bpmn:flowNodeRef>P19_restauration_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_t4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_t5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_f1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_f2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P19_restauration_voie_sys" name="Yugo (automatique)">
+        <bpmn:flowNodeRef>P19_restauration_t2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P19_restauration_v</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P19_restauration_d" name="Panne, ou répétition sur machine vierge"><bpmn:outgoing>P19_restauration_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:manualTask id="P19_restauration_t1" name="Installer Compose et récupérer la clé de chiffrement"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-04 — manuel, journal daté ; la famille garde ses solutions actuelles tant que ce n’est pas validé (EX-SAU-05).</bpmn:documentation><bpmn:incoming>P19_restauration_flux1</bpmn:incoming><bpmn:outgoing>P19_restauration_flux2</bpmn:outgoing></bpmn:manualTask>
+    <bpmn:serviceTask id="P19_restauration_t2" name="Restaurer la base puis les fichiers"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-04 — restauration impossible sans la clé (voir EX-SAU-06).</bpmn:documentation><bpmn:incoming>P19_restauration_flux2</bpmn:incoming><bpmn:outgoing>P19_restauration_flux3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P19_restauration_t3" name="Comparer les sommes de contrôle d’un échantillon"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-04.</bpmn:documentation><bpmn:incoming>P19_restauration_flux3</bpmn:incoming><bpmn:outgoing>P19_restauration_flux4</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P19_restauration_v" name="Sommes de contrôle identiques ?"><bpmn:incoming>P19_restauration_flux4</bpmn:incoming><bpmn:outgoing>P19_restauration_flux5</bpmn:outgoing><bpmn:outgoing>P19_restauration_flux6</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:manualTask id="P19_restauration_t4" name="Consigner la restauration datée"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-04.</bpmn:documentation><bpmn:incoming>P19_restauration_flux5</bpmn:incoming><bpmn:outgoing>P19_restauration_flux7</bpmn:outgoing></bpmn:manualTask>
+    <bpmn:manualTask id="P19_restauration_t5" name="Chercher la cause, ne pas ouvrir à la famille"><bpmn:documentation>Non implémenté : V1 · MUST · EX-SAU-05.</bpmn:documentation><bpmn:incoming>P19_restauration_flux6</bpmn:incoming><bpmn:outgoing>P19_restauration_flux8</bpmn:outgoing></bpmn:manualTask>
+    <bpmn:endEvent id="P19_restauration_f1" name="Restauration prouvée"><bpmn:incoming>P19_restauration_flux7</bpmn:incoming></bpmn:endEvent>
+    <bpmn:endEvent id="P19_restauration_f2" name="Restauration à refaire"><bpmn:incoming>P19_restauration_flux8</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P19_restauration_flux1" sourceRef="P19_restauration_d" targetRef="P19_restauration_t1" />
+    <bpmn:sequenceFlow id="P19_restauration_flux2" sourceRef="P19_restauration_t1" targetRef="P19_restauration_t2" />
+    <bpmn:sequenceFlow id="P19_restauration_flux3" sourceRef="P19_restauration_t2" targetRef="P19_restauration_t3" />
+    <bpmn:sequenceFlow id="P19_restauration_flux4" sourceRef="P19_restauration_t3" targetRef="P19_restauration_v" />
+    <bpmn:sequenceFlow id="P19_restauration_flux5" name="Oui" sourceRef="P19_restauration_v" targetRef="P19_restauration_t4" />
+    <bpmn:sequenceFlow id="P19_restauration_flux6" name="Non" sourceRef="P19_restauration_v" targetRef="P19_restauration_t5" />
+    <bpmn:sequenceFlow id="P19_restauration_flux7" sourceRef="P19_restauration_t4" targetRef="P19_restauration_f1" />
+    <bpmn:sequenceFlow id="P19_restauration_flux8" sourceRef="P19_restauration_t5" targetRef="P19_restauration_f2" />
+    <bpmn:textAnnotation id="P19_restauration_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P19_restauration_diagram">
+    <bpmndi:BPMNPlane id="P19_restauration_plane" bpmnElement="P19_restauration_collab">
+      <bpmndi:BPMNShape id="P19_restauration_pool_di" bpmnElement="P19_restauration_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1440" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_voie_admin_di" bpmnElement="P19_restauration_voie_admin" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1410" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_voie_sys_di" bpmnElement="P19_restauration_voie_sys" isHorizontal="true">
+        <dc:Bounds x="70" y="280" width="1410" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_d_di" bpmnElement="P19_restauration_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_t1_di" bpmnElement="P19_restauration_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_t2_di" bpmnElement="P19_restauration_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="520" y="300" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_t3_di" bpmnElement="P19_restauration_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="710" y="300" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_v_di" bpmnElement="P19_restauration_v" isMarkerVisible="true">
+        <dc:Bounds x="950" y="315" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="863" y="283" width="110" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_t4_di" bpmnElement="P19_restauration_t4" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="1090" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_t5_di" bpmnElement="P19_restauration_t5" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="1090" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_f1_di" bpmnElement="P19_restauration_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1337" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P19_restauration_f2_di" bpmnElement="P19_restauration_f2" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1337" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P19_restauration_flux1_di" bpmnElement="P19_restauration_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="330" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux2_di" bpmnElement="P19_restauration_flux2">
+        <di:waypoint x="480" y="100" />
+        <di:waypoint x="495" y="100" />
+        <di:waypoint x="495" y="340" />
+        <di:waypoint x="520" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux3_di" bpmnElement="P19_restauration_flux3">
+        <di:waypoint x="670" y="340" />
+        <di:waypoint x="710" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux4_di" bpmnElement="P19_restauration_flux4">
+        <di:waypoint x="860" y="340" />
+        <di:waypoint x="950" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux5_di" bpmnElement="P19_restauration_flux5">
+        <di:waypoint x="975" y="315" />
+        <di:waypoint x="975" y="100" />
+        <di:waypoint x="1090" y="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="979" y="292" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux6_di" bpmnElement="P19_restauration_flux6">
+        <di:waypoint x="1000" y="340" />
+        <di:waypoint x="1065" y="340" />
+        <di:waypoint x="1065" y="220" />
+        <di:waypoint x="1090" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1006" y="321" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux7_di" bpmnElement="P19_restauration_flux7">
+        <di:waypoint x="1240" y="100" />
+        <di:waypoint x="1337" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P19_restauration_flux8_di" bpmnElement="P19_restauration_flux8">
+        <di:waypoint x="1240" y="220" />
+        <di:waypoint x="1337" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P19_restauration_legende_di" bpmnElement="P19_restauration_legende">
+        <dc:Bounds x="70" y="420" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P5_deconnexion_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P5_deconnexion_collab">
+    <bpmn:participant id="P5_deconnexion_pool" name="Se déconnecter" processRef="P5_deconnexion" />
+  </bpmn:collaboration>
+  <bpmn:process id="P5_deconnexion" name="Se déconnecter" isExecutable="false">
+    <bpmn:documentation>Fermer une session, ou toutes ses sessions (P4).</bpmn:documentation>
+    <bpmn:laneSet id="P5_deconnexion_voies">
+      <bpmn:lane id="P5_deconnexion_voie_user" name="Utilisateur">
+        <bpmn:flowNodeRef>P5_deconnexion_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P5_deconnexion_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P5_deconnexion_f1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P5_deconnexion_voie_sys" name="Yugo (automatique)">
+        <bpmn:flowNodeRef>P5_deconnexion_t2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P5_deconnexion_d" name="Quitter Yugo"><bpmn:outgoing>P5_deconnexion_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="P5_deconnexion_t1" name="Se déconnecter ou déconnecter tous ses appareils"><bpmn:documentation>Non implémenté : V0 · MUST · EX-CON-03.</bpmn:documentation><bpmn:incoming>P5_deconnexion_flux1</bpmn:incoming><bpmn:outgoing>P5_deconnexion_flux2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="P5_deconnexion_t2" name="Détruire la session ou révoquer toutes les sessions listées"><bpmn:documentation>Non implémenté : V0 · MUST · EX-CON-03 — session révoquée : 401 immédiat.</bpmn:documentation><bpmn:incoming>P5_deconnexion_flux2</bpmn:incoming><bpmn:outgoing>P5_deconnexion_flux3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P5_deconnexion_f1" name="Session fermée"><bpmn:incoming>P5_deconnexion_flux3</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P5_deconnexion_flux1" sourceRef="P5_deconnexion_d" targetRef="P5_deconnexion_t1" />
+    <bpmn:sequenceFlow id="P5_deconnexion_flux2" sourceRef="P5_deconnexion_t1" targetRef="P5_deconnexion_t2" />
+    <bpmn:sequenceFlow id="P5_deconnexion_flux3" sourceRef="P5_deconnexion_t2" targetRef="P5_deconnexion_f1" />
+    <bpmn:textAnnotation id="P5_deconnexion_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P5_deconnexion_diagram">
+    <bpmndi:BPMNPlane id="P5_deconnexion_plane" bpmnElement="P5_deconnexion_collab">
+      <bpmndi:BPMNShape id="P5_deconnexion_pool_di" bpmnElement="P5_deconnexion_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="870" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_deconnexion_voie_user_di" bpmnElement="P5_deconnexion_voie_user" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="840" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_deconnexion_voie_sys_di" bpmnElement="P5_deconnexion_voie_sys" isHorizontal="true">
+        <dc:Bounds x="70" y="160" width="840" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_deconnexion_d_di" bpmnElement="P5_deconnexion_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_deconnexion_t1_di" bpmnElement="P5_deconnexion_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_deconnexion_t2_di" bpmnElement="P5_deconnexion_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="520" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_deconnexion_f1_di" bpmnElement="P5_deconnexion_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="767" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P5_deconnexion_flux1_di" bpmnElement="P5_deconnexion_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="330" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_deconnexion_flux2_di" bpmnElement="P5_deconnexion_flux2">
+        <di:waypoint x="480" y="100" />
+        <di:waypoint x="495" y="100" />
+        <di:waypoint x="495" y="220" />
+        <di:waypoint x="520" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_deconnexion_flux3_di" bpmnElement="P5_deconnexion_flux3">
+        <di:waypoint x="670" y="220" />
+        <di:waypoint x="742" y="220" />
+        <di:waypoint x="742" y="100" />
+        <di:waypoint x="767" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P5_deconnexion_legende_di" bpmnElement="P5_deconnexion_legende">
+        <dc:Bounds x="70" y="300" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P9_drive_reception_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P9_drive_reception_collab">
+    <bpmn:participant id="P9_drive_reception_pool" name="Recevoir un fichier et vérifier son intégrité" processRef="P9_drive_reception" />
+  </bpmn:collaboration>
+  <bpmn:process id="P9_drive_reception" name="Recevoir un fichier et vérifier son intégrité" isExecutable="false">
+    <bpmn:documentation>Réception par morceaux reprenables, disque plein, SHA-256 (P6).</bpmn:documentation>
+    <bpmn:laneSet id="P9_drive_reception_voies">
+      <bpmn:lane id="P9_drive_reception_voie_sys" name="Yugo (automatique)">
+        <bpmn:flowNodeRef>P9_drive_reception_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_v1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_v2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_f1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_t4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_f3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_t2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P9_drive_reception_f2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P9_drive_reception_d" name="Les morceaux arrivent"><bpmn:outgoing>P9_drive_reception_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:serviceTask id="P9_drive_reception_t1" name="Écrire les morceaux sans charger le fichier en mémoire"><bpmn:documentation>Non implémenté : V1 · MUST · EX-DRI-03 — protocole type tus ; coupure à 50 % : reprise sans renvoyer l’acquis ; mobile : voir mobile-envoi (EX-MOB-02).</bpmn:documentation><bpmn:incoming>P9_drive_reception_flux1</bpmn:incoming><bpmn:outgoing>P9_drive_reception_flux2</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P9_drive_reception_v1" name="Disque plein ?"><bpmn:incoming>P9_drive_reception_flux2</bpmn:incoming><bpmn:outgoing>P9_drive_reception_flux3</bpmn:outgoing><bpmn:outgoing>P9_drive_reception_flux4</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="P9_drive_reception_v2" name="Fichier complet et SHA-256 vérifié ?"><bpmn:incoming>P9_drive_reception_flux3</bpmn:incoming><bpmn:outgoing>P9_drive_reception_flux6</bpmn:outgoing><bpmn:outgoing>P9_drive_reception_flux7</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P9_drive_reception_t3" name="Enregistrer, compter le quota et lancer l’aperçu"><bpmn:documentation>Non implémenté : V1 · MUST · EX-DRI-04, EX-DRI-05 — aucune gestion des doublons, chaque envoi crée un fichier distinct, plein poids dans le quota.</bpmn:documentation><bpmn:incoming>P9_drive_reception_flux6</bpmn:incoming><bpmn:outgoing>P9_drive_reception_flux8</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P9_drive_reception_f1" name="Fichier rangé"><bpmn:incoming>P9_drive_reception_flux8</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="P9_drive_reception_t4" name="Garder les morceaux 24 h pour reprendre"><bpmn:documentation>Non implémenté : V1 · MUST · EX-DRI-03, EX-DRI-04 — fichier tronqué jamais visible ; morceaux purgés après 24 h.</bpmn:documentation><bpmn:incoming>P9_drive_reception_flux7</bpmn:incoming><bpmn:outgoing>P9_drive_reception_flux9</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P9_drive_reception_f3" name="Envoi à reprendre"><bpmn:incoming>P9_drive_reception_flux9</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="P9_drive_reception_t2" name="Purger le partiel et alerter l’admin"><bpmn:documentation>Non implémenté : V1 · MUST · EX-DRI-07 — distinct du quota : message explicite, aucun fichier partiel conservé.</bpmn:documentation><bpmn:incoming>P9_drive_reception_flux4</bpmn:incoming><bpmn:outgoing>P9_drive_reception_flux5</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P9_drive_reception_f2" name="Envoi échoué"><bpmn:incoming>P9_drive_reception_flux5</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P9_drive_reception_flux1" sourceRef="P9_drive_reception_d" targetRef="P9_drive_reception_t1" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux2" sourceRef="P9_drive_reception_t1" targetRef="P9_drive_reception_v1" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux3" name="Non" sourceRef="P9_drive_reception_v1" targetRef="P9_drive_reception_v2" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux4" name="Oui" sourceRef="P9_drive_reception_v1" targetRef="P9_drive_reception_t2" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux5" sourceRef="P9_drive_reception_t2" targetRef="P9_drive_reception_f2" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux6" name="Oui" sourceRef="P9_drive_reception_v2" targetRef="P9_drive_reception_t3" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux7" name="Non" sourceRef="P9_drive_reception_v2" targetRef="P9_drive_reception_t4" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux8" sourceRef="P9_drive_reception_t3" targetRef="P9_drive_reception_f1" />
+    <bpmn:sequenceFlow id="P9_drive_reception_flux9" sourceRef="P9_drive_reception_t4" targetRef="P9_drive_reception_f3" />
+    <bpmn:textAnnotation id="P9_drive_reception_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P9_drive_reception_diagram">
+    <bpmndi:BPMNPlane id="P9_drive_reception_plane" bpmnElement="P9_drive_reception_collab">
+      <bpmndi:BPMNShape id="P9_drive_reception_pool_di" bpmnElement="P9_drive_reception_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1250" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_voie_sys_di" bpmnElement="P9_drive_reception_voie_sys" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1220" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_d_di" bpmnElement="P9_drive_reception_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_t1_di" bpmnElement="P9_drive_reception_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_v1_di" bpmnElement="P9_drive_reception_v1" isMarkerVisible="true">
+        <dc:Bounds x="570" y="75" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="504" y="56" width="89" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_v2_di" bpmnElement="P9_drive_reception_v2" isMarkerVisible="true">
+        <dc:Bounds x="760" y="75" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="673" y="43" width="110" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_t3_di" bpmnElement="P9_drive_reception_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="900" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_f1_di" bpmnElement="P9_drive_reception_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1147" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_t4_di" bpmnElement="P9_drive_reception_t4" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="900" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_f3_di" bpmnElement="P9_drive_reception_f3" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1147" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_t2_di" bpmnElement="P9_drive_reception_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="710" y="300" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_drive_reception_f2_di" bpmnElement="P9_drive_reception_f2" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="957" y="322" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux1_di" bpmnElement="P9_drive_reception_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="330" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux2_di" bpmnElement="P9_drive_reception_flux2">
+        <di:waypoint x="480" y="100" />
+        <di:waypoint x="570" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux3_di" bpmnElement="P9_drive_reception_flux3">
+        <di:waypoint x="620" y="100" />
+        <di:waypoint x="760" y="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="626" y="81" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux4_di" bpmnElement="P9_drive_reception_flux4">
+        <di:waypoint x="595" y="125" />
+        <di:waypoint x="595" y="340" />
+        <di:waypoint x="710" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="599" y="131" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux5_di" bpmnElement="P9_drive_reception_flux5">
+        <di:waypoint x="860" y="340" />
+        <di:waypoint x="957" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux6_di" bpmnElement="P9_drive_reception_flux6">
+        <di:waypoint x="810" y="100" />
+        <di:waypoint x="900" y="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="816" y="81" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux7_di" bpmnElement="P9_drive_reception_flux7">
+        <di:waypoint x="785" y="125" />
+        <di:waypoint x="785" y="220" />
+        <di:waypoint x="900" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="789" y="131" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux8_di" bpmnElement="P9_drive_reception_flux8">
+        <di:waypoint x="1050" y="100" />
+        <di:waypoint x="1147" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_drive_reception_flux9_di" bpmnElement="P9_drive_reception_flux9">
+        <di:waypoint x="1050" y="220" />
+        <di:waypoint x="1147" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P9_drive_reception_legende_di" bpmnElement="P9_drive_reception_legende">
+        <dc:Bounds x="70" y="420" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

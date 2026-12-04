@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P16_suppression_compte_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P16_suppression_compte_collab">
+    <bpmn:participant id="P16_suppression_compte_pool" name="Supprimer un compte" processRef="P16_suppression_compte" />
+  </bpmn:collaboration>
+  <bpmn:process id="P16_suppression_compte" name="Supprimer un compte" isExecutable="false">
+    <bpmn:documentation>Export proposé d’abord, puis effacement et purge des sauvegardes (P8).</bpmn:documentation>
+    <bpmn:laneSet id="P16_suppression_compte_voies">
+      <bpmn:lane id="P16_suppression_compte_voie_admin" name="Administrateur">
+        <bpmn:flowNodeRef>P16_suppression_compte_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P16_suppression_compte_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P16_suppression_compte_f1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P16_suppression_compte_voie_sys" name="Yugo (automatique)">
+        <bpmn:flowNodeRef>P16_suppression_compte_t2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P16_suppression_compte_t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P16_suppression_compte_t4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P16_suppression_compte_t5</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P16_suppression_compte_d" name="Supprimer un compte"><bpmn:outgoing>P16_suppression_compte_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="P16_suppression_compte_t1" name="Demander la suppression et confirmer explicitement"><bpmn:documentation>Non implémenté : V1 · MUST · EX-ADM-03 — confirmation explicite.</bpmn:documentation><bpmn:incoming>P16_suppression_compte_flux1</bpmn:incoming><bpmn:outgoing>P16_suppression_compte_flux2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="P16_suppression_compte_t2" name="Produire l’export et envoyer le lien à l’utilisateur"><bpmn:documentation>Non implémenté : V1 · MUST · voir dump-admin (EX-EXP-02) ; le lien est envoyé même si le compte est désactivé.</bpmn:documentation><bpmn:incoming>P16_suppression_compte_flux2</bpmn:incoming><bpmn:outgoing>P16_suppression_compte_flux3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P16_suppression_compte_t3" name="Attendre le téléchargement ou l’expiration du lien (7 jours)"><bpmn:documentation>Non implémenté : V1 · MUST · EX-ADM-03 — export proposé d’abord ; l’utilisateur télécharge comme dans dump-admin ; sans téléchargement, la suppression suit l’expiration du lien.</bpmn:documentation><bpmn:incoming>P16_suppression_compte_flux3</bpmn:incoming><bpmn:outgoing>P16_suppression_compte_flux4</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P16_suppression_compte_t4" name="Révoquer les sessions, effacer les données, délier le sujet"><bpmn:documentation>Non implémenté : V1 · MUST · EX-ADM-03 — fichiers absents du disque ; sujet Pocket ID délié.</bpmn:documentation><bpmn:incoming>P16_suppression_compte_flux4</bpmn:incoming><bpmn:outgoing>P16_suppression_compte_flux5</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P16_suppression_compte_t5" name="Purger les sauvegardes selon la rétention, afficher le délai"><bpmn:documentation>Non implémenté : V1 · MUST · EX-ADM-03.</bpmn:documentation><bpmn:incoming>P16_suppression_compte_flux5</bpmn:incoming><bpmn:outgoing>P16_suppression_compte_flux6</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P16_suppression_compte_f1" name="Compte supprimé"><bpmn:incoming>P16_suppression_compte_flux6</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P16_suppression_compte_flux1" sourceRef="P16_suppression_compte_d" targetRef="P16_suppression_compte_t1" />
+    <bpmn:sequenceFlow id="P16_suppression_compte_flux2" sourceRef="P16_suppression_compte_t1" targetRef="P16_suppression_compte_t2" />
+    <bpmn:sequenceFlow id="P16_suppression_compte_flux3" sourceRef="P16_suppression_compte_t2" targetRef="P16_suppression_compte_t3" />
+    <bpmn:sequenceFlow id="P16_suppression_compte_flux4" sourceRef="P16_suppression_compte_t3" targetRef="P16_suppression_compte_t4" />
+    <bpmn:sequenceFlow id="P16_suppression_compte_flux5" sourceRef="P16_suppression_compte_t4" targetRef="P16_suppression_compte_t5" />
+    <bpmn:sequenceFlow id="P16_suppression_compte_flux6" sourceRef="P16_suppression_compte_t5" targetRef="P16_suppression_compte_f1" />
+    <bpmn:textAnnotation id="P16_suppression_compte_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P16_suppression_compte_diagram">
+    <bpmndi:BPMNPlane id="P16_suppression_compte_plane" bpmnElement="P16_suppression_compte_collab">
+      <bpmndi:BPMNShape id="P16_suppression_compte_pool_di" bpmnElement="P16_suppression_compte_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1440" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_voie_admin_di" bpmnElement="P16_suppression_compte_voie_admin" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1410" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_voie_sys_di" bpmnElement="P16_suppression_compte_voie_sys" isHorizontal="true">
+        <dc:Bounds x="70" y="160" width="1410" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_d_di" bpmnElement="P16_suppression_compte_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_t1_di" bpmnElement="P16_suppression_compte_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_t2_di" bpmnElement="P16_suppression_compte_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="520" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_t3_di" bpmnElement="P16_suppression_compte_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="710" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_t4_di" bpmnElement="P16_suppression_compte_t4" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="900" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_t5_di" bpmnElement="P16_suppression_compte_t5" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="1090" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P16_suppression_compte_f1_di" bpmnElement="P16_suppression_compte_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1337" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P16_suppression_compte_flux1_di" bpmnElement="P16_suppression_compte_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="330" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P16_suppression_compte_flux2_di" bpmnElement="P16_suppression_compte_flux2">
+        <di:waypoint x="480" y="100" />
+        <di:waypoint x="495" y="100" />
+        <di:waypoint x="495" y="220" />
+        <di:waypoint x="520" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P16_suppression_compte_flux3_di" bpmnElement="P16_suppression_compte_flux3">
+        <di:waypoint x="670" y="220" />
+        <di:waypoint x="710" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P16_suppression_compte_flux4_di" bpmnElement="P16_suppression_compte_flux4">
+        <di:waypoint x="860" y="220" />
+        <di:waypoint x="900" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P16_suppression_compte_flux5_di" bpmnElement="P16_suppression_compte_flux5">
+        <di:waypoint x="1050" y="220" />
+        <di:waypoint x="1090" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P16_suppression_compte_flux6_di" bpmnElement="P16_suppression_compte_flux6">
+        <di:waypoint x="1240" y="220" />
+        <di:waypoint x="1312" y="220" />
+        <di:waypoint x="1312" y="100" />
+        <di:waypoint x="1337" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P16_suppression_compte_legende_di" bpmnElement="P16_suppression_compte_legende">
+        <dc:Bounds x="70" y="300" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

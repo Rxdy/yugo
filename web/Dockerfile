@@ -1,5 +1,5 @@
 # Contexte de build : la racine du dépôt (docker build -f web/Dockerfile .)
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY api/package.json api/

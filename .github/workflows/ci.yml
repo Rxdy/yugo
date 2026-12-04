@@ -40,7 +40,7 @@ jobs:
     name: Détection de secrets
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - name: Gitleaks
         env:
@@ -57,14 +57,14 @@ jobs:
     name: Aucune image interdite
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: scripts/images-interdites.sh
 
   scripts:
     name: Tests des scripts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: scripts/tests.sh
 
   # Services impactés : ceux dont une source déclarée a changé (un changement de CI les impacte tous).
@@ -74,7 +74,7 @@ jobs:
     outputs:
       services: ${{ steps.calcul.outputs.services }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - id: calcul
         shell: bash
@@ -99,7 +99,7 @@ jobs:
           --health-cmd "pg_isready -U yugo -d yugo"
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -113,7 +113,7 @@ jobs:
     if: contains(fromJSON(needs.impactes.outputs.services), 'web')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -132,7 +132,7 @@ jobs:
     # Même architecture que la production : un Dockerfile cassé en arm64 est refusé avant la fusion.
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
       - name: Construire api et web
         run: |

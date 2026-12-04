@@ -8,7 +8,7 @@ RUN npm ci -w @yugo/web
 COPY web web
 RUN npm run build -w @yugo/web
 
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 # Le modèle est complété au démarrage avec YUGO_COMMIT (route de santé de bam).
 COPY web/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/web/dist /usr/share/nginx/html

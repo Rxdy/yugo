@@ -1,0 +1,32 @@
+/* Jetons de couleur (EX-TRA-13). Palette provisoire en attendant les images de référence (T3).
+   Aucune couleur en dur ailleurs : seuls ces jetons sont utilisés par les composants. */
+:root {
+  --couleur-fond: #ffffff;
+  --couleur-surface: #f3f5f2;
+  --couleur-texte: #1d2a22;
+  --couleur-texte-doux: #5b6b61;
+  --couleur-accent: #2f6f4f;
+  --couleur-accent-texte: #ffffff;
+  --couleur-bordure: #d5dcd6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --couleur-fond: #121a15;
+    --couleur-surface: #1b261f;
+    --couleur-texte: #e8efe9;
+    --couleur-texte-doux: #9db0a3;
+    --couleur-accent: #6fc496;
+    --couleur-accent-texte: #0d1a12;
+    --couleur-bordure: #2c3b31;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}

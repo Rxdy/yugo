@@ -1,0 +1,11 @@
+{
+  "name": "yugo",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": ["api", "web"],
+  "scripts": {
+    "lint": "npm run lint -ws",
+    "test": "npm test -ws",
+    "build": "npm run build -ws"
+  }
+}

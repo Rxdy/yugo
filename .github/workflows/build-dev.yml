@@ -99,7 +99,7 @@ jobs:
           digest=$(docker buildx imagetools inspect "${{ steps.cfg.outputs.image }}:c-${{ matrix.empreinte }}" --format '{{json .Manifest.Digest}}' | jq -r .)
           jq -n --arg s "${{ matrix.service }}" --arg i "${{ steps.cfg.outputs.image }}" --arg d "$digest" --arg f "${{ matrix.empreinte }}" \
             '{($s): {image: $i, digest: $d, empreinte: $f}}' > "digest-${{ matrix.service }}.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: digest-${{ matrix.service }}
           path: digest-${{ matrix.service }}.json

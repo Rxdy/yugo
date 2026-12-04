@@ -81,7 +81,7 @@ jobs:
           fi
       - name: Construire et publier
         if: steps.existe.outputs.existe == 'non'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ${{ steps.cfg.outputs.contexte }}
           file: ${{ steps.cfg.outputs.dockerfile }}

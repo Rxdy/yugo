@@ -1,4 +1,4 @@
-import { mkdtemp, rename, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -34,6 +34,27 @@ describe("LocalStorage", () => {
     await expect(storage.read("principal", "/etc/passwd")).rejects.toThrow("absolu");
     await expect(storage.read("principal", "../x")).rejects.toThrow("hors du support");
     await expect(storage.write("principal", "a/../../x", bytes("x"))).rejects.toThrow("hors du support");
+  });
+
+  it("refuse de suivre un lien symbolique hors du support", async () => {
+    const racine = path.join(dir, "support");
+    const dehors = path.join(dir, "dehors");
+    await mkdir(racine);
+    await mkdir(dehors);
+    await symlink(dehors, path.join(racine, "lien"));
+    const storage = new LocalStorage({ principal: racine });
+    await expect(storage.write("principal", "lien/x.txt", bytes("x"))).rejects.toThrow("hors du support");
+    await expect(storage.read("principal", "lien/x.txt")).rejects.toThrow("hors du support");
+  });
+
+  it("accepte un lien symbolique qui reste dans le support et une racine terminée par /", async () => {
+    const racine = path.join(dir, "support");
+    await mkdir(path.join(racine, "reel"), { recursive: true });
+    await symlink(path.join(racine, "reel"), path.join(racine, "lien"));
+    const storage = new LocalStorage({ principal: racine + "/" });
+    await storage.write("principal", "lien/x.txt", bytes("ok"));
+    expect(new TextDecoder().decode(await storage.read("principal", "reel/x.txt"))).toBe("ok");
+    await expect(storage.read("principal", ".")).rejects.not.toThrow("hors du support");
   });
 
   it("accepte la racine elle-même comme chemin", async () => {

@@ -8,8 +8,28 @@ export interface Database {
   close(): Promise<void>;
 }
 
-export function createDatabase(connectionString: string): Database {
-  const pool = new pg.Pool({ connectionString });
+export interface DatabaseSettings {
+  host: string;
+  port: number;
+  name: string;
+  user: string;
+  password: string;
+}
+
+/** Options passées telles quelles à pg : aucune URL à assembler, donc aucun caractère à encoder. */
+export function poolOptions(s: DatabaseSettings): pg.PoolConfig {
+  return {
+    host: s.host,
+    port: s.port,
+    database: s.name,
+    user: s.user,
+    password: s.password,
+    connectionTimeoutMillis: 2000,
+  };
+}
+
+export function createDatabase(settings: DatabaseSettings): Database {
+  const pool = new pg.Pool(poolOptions(settings));
   const db = drizzle(pool);
   return {
     async ping() {

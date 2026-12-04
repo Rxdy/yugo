@@ -19,7 +19,7 @@ describe("start", () => {
     await app.close();
   });
 
-  it("construit sa propre connexion quand aucune n'est fournie", async () => {
-    await expect(start(config)).rejects.toThrow();
+  it("construit sa propre connexion quand aucune n'est fournie (base injoignable : échec de migration)", async () => {
+    await expect(start(config)).rejects.toThrow(/Failed query/);
   });
 });

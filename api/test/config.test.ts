@@ -29,6 +29,15 @@ describe("loadConfig", () => {
     expect(() => loadConfig({ ...env, YUGO_DB_PASSWORD_FILE: "/inexistant" })).toThrow();
   });
 
+  it.each([["0"], ["abc"], [""], ["70000"], ["3.5"]])("refuse le port %j", (valeur) => {
+    expect(() => loadConfig({ ...env, YUGO_PORT: valeur }, () => "x")).toThrow("YUGO_PORT");
+    expect(() => loadConfig({ ...env, YUGO_DB_PORT: valeur }, () => "x")).toThrow("YUGO_DB_PORT");
+  });
+
+  it("refuse un mot de passe vide", () => {
+    expect(() => loadConfig(env, () => " \n")).toThrow("vide");
+  });
+
   it("refuse une variable manquante", () => {
     expect(() => loadConfig({ ...env, YUGO_DB_HOST: undefined }, () => "x")).toThrow("YUGO_DB_HOST");
   });

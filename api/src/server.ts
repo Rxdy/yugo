@@ -7,8 +7,7 @@ import { LocalStorage } from "./storage/storage.js";
 export const MIGRATIONS = fileURLToPath(new URL("../drizzle", import.meta.url));
 
 export async function start(config: Config, database?: Database) {
-  const { db: c } = config;
-  const db = database ?? createDatabase(`postgres://${c.user}:${encodeURIComponent(c.password)}@${c.host}:${c.port}/${c.name}`);
+  const db = database ?? createDatabase(config.db);
   await db.migrate(MIGRATIONS);
   const app = buildApp({ commit: config.commit, db, storage: new LocalStorage({ principal: config.storageRoot }) }, true);
   await app.listen({ port: config.port, host: "0.0.0.0" });

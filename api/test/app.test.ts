@@ -20,7 +20,8 @@ describe("/health", () => {
     expect(res.json().status).toBe("degrade");
   });
 
-  it("peut journaliser", () => {
-    expect(buildApp({ commit: "c", db: db(true), storage: storage(true) }, true)).toBeDefined();
+  it("ne journalise que si on le demande", () => {
+    expect(buildApp({ commit: "c", db: db(true), storage: storage(true) }).log.level).not.toBe("info");
+    expect(buildApp({ commit: "c", db: db(true), storage: storage(true) }, true).log.level).toBe("info");
   });
 });

@@ -30,6 +30,6 @@ describe("application", () => {
   });
 
   it("utilise le routeur du navigateur par défaut", () => {
-    expect(creerRouteur()).toBeDefined();
+    expect(creerRouteur().options.history.base).toBe("");
   });
 });

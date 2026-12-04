@@ -43,6 +43,16 @@ YUGO_DOMAIN=yugo.example.org docker compose up -d --build
 - `https://<domaine>/health` répond pour le web, `https://<domaine>/api/health` pour l'API ; les deux renvoient le commit (`YUGO_COMMIT`).
 - Journaux (EX-TRA-08) : l'API n'écrit que la méthode et le motif de la route, jamais l'URL, la query ni le message des erreurs ; nginx n'a pas de journal d'accès. Écart assumé : le journal d'accès du Traefik existant est global et garde les chemins, donc les URLs de Yugo ne doivent contenir que des identifiants opaques.
 
+## Pipeline (bam)
+
+Suit [bam](https://github.com/Rxdy/bam) : `dev` (CI : contrôles puis images construites une fois), `staging` (recette) et `main` (production), sans push direct.
+
+- `.github/workflows/ci.yml` : branche source autorisée, détection de secrets (gitleaks), refus des fichiers image (EX-TRA-03), tests des scripts, lint, tests à 100 % et build des seuls services impactés, e2e, construction des images. Le verdict unique s'appelle `CI`.
+- `.github/workflows/build-dev.yml` : à la fusion dans `dev`, images `c-<empreinte>` construites seulement si l'empreinte n'a pas encore d'image, tag `dev`, manifeste du commit (OCI, `yugo-manifeste:<commit>` et `:dev`).
+- `.github/images/services.json` : image, Dockerfile, sources et route de santé de chaque service. `scripts/empreinte.sh` et `scripts/impactes.sh` en tirent l'empreinte et les services impactés (testés par `scripts/tests.sh`).
+- Écarts à bam, à lever dans la PR de promotion : pas encore de promotion `staging`/`main`, de version, de retour arrière ni de nettoyage ; `/health` ne renvoie pas encore l'empreinte de l'image (le commit vient de l'environnement) ; images arm64 seulement (meliodas est un Raspberry Pi 5) ; les scripts shell ne sont pas mesurés par la couverture (EX-TRA-14), seulement testés.
+- Gestes manuels : rulesets GitHub (PR et contrôle `CI` obligatoires, squash vers `dev`, merge commit vers `staging` et `main`, branches fusionnées supprimées) et droits d'écriture de GHCR pour le dépôt.
+
 ## Licence
 
 [GNU AGPL v3](LICENSE).

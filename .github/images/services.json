@@ -1,0 +1,20 @@
+{
+  "registre": "ghcr.io/rxdy",
+  "plateforme": "linux/arm64",
+  "services": {
+    "api": {
+      "image": "yugo-api",
+      "dockerfile": "api/Dockerfile",
+      "contexte": ".",
+      "sources": ["api", ".dockerignore", "package.json", "package-lock.json"],
+      "sante": "/api/health"
+    },
+    "web": {
+      "image": "yugo-web",
+      "dockerfile": "web/Dockerfile",
+      "contexte": ".",
+      "sources": ["web", ".dockerignore", "package.json", "package-lock.json"],
+      "sante": "/health"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+# CI de bam : toute pull request vers dev, staging ou main. Pas de CI au push (on ne pousse jamais sur ces branches).
+# La construction des images suit la fusion dans dev (build-dev.yml).
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Chemin des fusions : dev ne reçoit que des branches enfants à préfixe autorisé, staging que dev, main que staging.
+  source:
+    name: Branche source autorisée
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier d'où vient la pull request
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          case "$BASE" in
+            dev)
+              case "$HEAD" in
+                feature/*|fix/*|refactor/*|test/*|docs/*|ci/*|chore/*|dependabot/*) ;;
+                *) echo "::error::dev ne reçoit que feature/, fix/, refactor/, test/, docs/, ci/, chore/ ou dependabot/, pas $HEAD."; exit 1 ;;
+              esac ;;
+            staging) [ "$HEAD" = dev ] || { echo "::error::staging ne reçoit que dev, pas $HEAD."; exit 1; } ;;
+            main) [ "$HEAD" = staging ] || { echo "::error::main ne reçoit que staging, pas $HEAD."; exit 1; } ;;
+          esac
+          echo "$HEAD vers $BASE : autorisé."
+
+  # EX-TRA-02 : aucun secret dans le dépôt.
+  secrets:
+    name: Détection de secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Gitleaks
+        env:
+          GITLEAKS_VERSION: "8.28.0"
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks git --redact --verbose
+      - name: Aucun .env versionné
+        run: |
+          ! git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'
+
+  # EX-TRA-03 : aucune image dans le dépôt (illustrations Ankama).
+  images-interdites:
+    name: Aucune image interdite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/images-interdites.sh
+
+  scripts:
+    name: Tests des scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/tests.sh
+
+  # Services impactés : ceux dont une source déclarée a changé (un changement de CI les impacte tous).
+  impactes:
+    name: Services impactés
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.calcul.outputs.services }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: calcul
+        shell: bash
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          services=$(scripts/impactes.sh "$BASE" | jq -R . | jq -sc .)
+          echo "services=$services" >> "$GITHUB_OUTPUT"
+          echo "Impactés : $services"
+
+  api:
+    name: API (lint, tests à 100 %, build)
+    needs: impactes
+    if: contains(fromJSON(needs.impactes.outputs.services), 'api')
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: yugo, POSTGRES_PASSWORD: yugo, POSTGRES_DB: yugo }
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U yugo -d yugo"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint -w @yugo/api
+      - run: npm test -w @yugo/api
+      - run: npm run build -w @yugo/api
+
+  web:
+    name: Web (lint, tests à 100 %, build, e2e)
+    needs: impactes
+    if: contains(fromJSON(needs.impactes.outputs.services), 'web')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint -w @yugo/web
+      - run: npm test -w @yugo/web
+      - run: npm run build -w @yugo/web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run e2e -w @yugo/web
+
+  # Les vraies images, construites sans être publiées : un Dockerfile cassé est refusé avant la fusion.
+  images:
+    name: Images Docker (construction)
+    needs: impactes
+    if: needs.impactes.outputs.services != '[]'
+    # Même architecture que la production : un Dockerfile cassé en arm64 est refusé avant la fusion.
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Construire api et web
+        run: |
+          docker buildx build -f api/Dockerfile -t yugo-api:ci .
+          docker buildx build -f web/Dockerfile -t yugo-web:ci .
+
+  # Un seul verdict, sous le nom que le ruleset exige. `always()` : un job sauté ne doit pas valoir « vert ».
+  verdict:
+    name: CI
+    needs: [source, secrets, images-interdites, scripts, impactes, api, web, images]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verdict
+        env:
+          RESULTATS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTATS; do
+            case "$r" in success|skipped) ;; *) echo "::error::Un contrôle n'est pas vert ($RESULTATS)."; exit 1 ;; esac
+          done
+          echo "Tout est vert : $RESULTATS"

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P20_export_utilisateur_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P20_export_utilisateur_collab">
+    <bpmn:participant id="P20_export_utilisateur_pool" name="Exporter ses propres données" processRef="P20_export_utilisateur" />
+  </bpmn:collaboration>
+  <bpmn:process id="P20_export_utilisateur" name="Exporter ses propres données" isExecutable="false">
+    <bpmn:documentation>L’utilisateur télécharge un export complet de son compte (P10).</bpmn:documentation>
+    <bpmn:laneSet id="P20_export_utilisateur_voies">
+      <bpmn:lane id="P20_export_utilisateur_voie_user" name="Utilisateur">
+        <bpmn:flowNodeRef>P20_export_utilisateur_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P20_export_utilisateur_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P20_export_utilisateur_t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P20_export_utilisateur_f1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P20_export_utilisateur_voie_sys" name="Yugo (automatique)">
+        <bpmn:flowNodeRef>P20_export_utilisateur_t2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P20_export_utilisateur_d" name="Demander l’export de ses données"><bpmn:outgoing>P20_export_utilisateur_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="P20_export_utilisateur_t1" name="Lancer l’export complet depuis son compte"><bpmn:documentation>Non implémenté : V1 · MUST · EX-EXP-01.</bpmn:documentation><bpmn:incoming>P20_export_utilisateur_flux1</bpmn:incoming><bpmn:outgoing>P20_export_utilisateur_flux2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="P20_export_utilisateur_t2" name="Assembler originaux et manifeste des métadonnées"><bpmn:documentation>Non implémenté : V1 · MUST · EX-EXP-01 — archive en flux ; export restauré = mêmes SHA-256.</bpmn:documentation><bpmn:incoming>P20_export_utilisateur_flux2</bpmn:incoming><bpmn:outgoing>P20_export_utilisateur_flux3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="P20_export_utilisateur_t3" name="Télécharger l’archive"><bpmn:documentation>Non implémenté : V1 · MUST · EX-EXP-01.</bpmn:documentation><bpmn:incoming>P20_export_utilisateur_flux3</bpmn:incoming><bpmn:outgoing>P20_export_utilisateur_flux4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="P20_export_utilisateur_f1" name="Données entre ses mains"><bpmn:incoming>P20_export_utilisateur_flux4</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P20_export_utilisateur_flux1" sourceRef="P20_export_utilisateur_d" targetRef="P20_export_utilisateur_t1" />
+    <bpmn:sequenceFlow id="P20_export_utilisateur_flux2" sourceRef="P20_export_utilisateur_t1" targetRef="P20_export_utilisateur_t2" />
+    <bpmn:sequenceFlow id="P20_export_utilisateur_flux3" sourceRef="P20_export_utilisateur_t2" targetRef="P20_export_utilisateur_t3" />
+    <bpmn:sequenceFlow id="P20_export_utilisateur_flux4" sourceRef="P20_export_utilisateur_t3" targetRef="P20_export_utilisateur_f1" />
+    <bpmn:textAnnotation id="P20_export_utilisateur_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P20_export_utilisateur_diagram">
+    <bpmndi:BPMNPlane id="P20_export_utilisateur_plane" bpmnElement="P20_export_utilisateur_collab">
+      <bpmndi:BPMNShape id="P20_export_utilisateur_pool_di" bpmnElement="P20_export_utilisateur_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1060" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_voie_user_di" bpmnElement="P20_export_utilisateur_voie_user" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1030" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_voie_sys_di" bpmnElement="P20_export_utilisateur_voie_sys" isHorizontal="true">
+        <dc:Bounds x="70" y="160" width="1030" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_d_di" bpmnElement="P20_export_utilisateur_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_t1_di" bpmnElement="P20_export_utilisateur_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_t2_di" bpmnElement="P20_export_utilisateur_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="520" y="180" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_t3_di" bpmnElement="P20_export_utilisateur_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="710" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_f1_di" bpmnElement="P20_export_utilisateur_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="957" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P20_export_utilisateur_flux1_di" bpmnElement="P20_export_utilisateur_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="330" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P20_export_utilisateur_flux2_di" bpmnElement="P20_export_utilisateur_flux2">
+        <di:waypoint x="480" y="100" />
+        <di:waypoint x="495" y="100" />
+        <di:waypoint x="495" y="220" />
+        <di:waypoint x="520" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P20_export_utilisateur_flux3_di" bpmnElement="P20_export_utilisateur_flux3">
+        <di:waypoint x="670" y="220" />
+        <di:waypoint x="685" y="220" />
+        <di:waypoint x="685" y="100" />
+        <di:waypoint x="710" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P20_export_utilisateur_flux4_di" bpmnElement="P20_export_utilisateur_flux4">
+        <di:waypoint x="860" y="100" />
+        <di:waypoint x="957" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P20_export_utilisateur_legende_di" bpmnElement="P20_export_utilisateur_legende">
+        <dc:Bounds x="70" y="300" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

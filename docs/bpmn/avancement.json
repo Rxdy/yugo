@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-04",
+  "processus": 25,
+  "etapes": 120,
+  "couverture": {
+    "ok": 0,
+    "partiel": 0,
+    "manque": 120,
+    "hors": 0
+  },
+  "sections": {
+    "termine": 0,
+    "partiel": 0,
+    "non-implemente": 25
+  },
+  "schemas": [
+    {
+      "id": "amorcage",
+      "titre": "Amorcer le premier administrateur",
+      "section": "non-implemente",
+      "etapes": 4,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 4,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "invitation",
+      "titre": "Créer un compte et inviter",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "premiere-connexion",
+      "titre": "Première connexion et passkey",
+      "section": "non-implemente",
+      "etapes": 6,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 6,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "connexion",
+      "titre": "Se connecter",
+      "section": "non-implemente",
+      "etapes": 7,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 7,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "deconnexion",
+      "titre": "Se déconnecter",
+      "section": "non-implemente",
+      "etapes": 2,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 2,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "session",
+      "titre": "Vérifier la session à chaque requête",
+      "section": "non-implemente",
+      "etapes": 6,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 6,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "recuperation",
+      "titre": "Récupérer un compte",
+      "section": "non-implemente",
+      "etapes": 7,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 7,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "drive-envoi",
+      "titre": "Envoyer un fichier",
+      "section": "non-implemente",
+      "etapes": 6,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 6,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "drive-reception",
+      "titre": "Recevoir un fichier et vérifier son intégrité",
+      "section": "non-implemente",
+      "etapes": 4,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 4,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "drive-dossiers",
+      "titre": "Organiser ses dossiers",
+      "section": "non-implemente",
+      "etapes": 3,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 3,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "drive-consultation",
+      "titre": "Ouvrir, télécharger, chercher un fichier",
+      "section": "non-implemente",
+      "etapes": 3,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 3,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "corbeille",
+      "titre": "Mettre à la corbeille et restaurer",
+      "section": "non-implemente",
+      "etapes": 4,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 4,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "generation-derives",
+      "titre": "Générer miniatures et aperçus",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "galerie",
+      "titre": "Parcourir la galerie",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "administration",
+      "titre": "Gérer les comptes sans voir le contenu",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "suppression-compte",
+      "titre": "Supprimer un compte",
+      "section": "non-implemente",
+      "etapes": 6,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 6,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "sauvegarde-quotidienne",
+      "titre": "Sauvegarder chaque jour et vérifier",
+      "section": "non-implemente",
+      "etapes": 6,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 6,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "copie-hors-site",
+      "titre": "Copier hors site vers merlin",
+      "section": "non-implemente",
+      "etapes": 4,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 4,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "restauration",
+      "titre": "Restaurer sur une machine vierge",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "export-utilisateur",
+      "titre": "Exporter ses propres données",
+      "section": "non-implemente",
+      "etapes": 3,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 3,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "dump-admin",
+      "titre": "Produire et restaurer le dump d’un utilisateur",
+      "section": "non-implemente",
+      "etapes": 6,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 6,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "supervision",
+      "titre": "Superviser et alerter",
+      "section": "non-implemente",
+      "etapes": 4,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 4,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "mobile-envoi",
+      "titre": "Envoyer depuis le téléphone",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "migration-nas",
+      "titre": "Migrer vers le NAS",
+      "section": "non-implemente",
+      "etapes": 5,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 5,
+      "hors": 0,
+      "avancement": 0
+    },
+    {
+      "id": "livraison",
+      "titre": "Livrer une modification",
+      "section": "non-implemente",
+      "etapes": 4,
+      "ok": 0,
+      "partiel": 0,
+      "manque": 4,
+      "hors": 0,
+      "avancement": 0
+    }
+  ]
+}

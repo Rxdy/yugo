@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P25_livraison_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P25_livraison_collab">
+    <bpmn:participant id="P25_livraison_pool" name="Livrer une modification" processRef="P25_livraison" />
+  </bpmn:collaboration>
+  <bpmn:process id="P25_livraison" name="Livrer une modification" isExecutable="false">
+    <bpmn:documentation>Pipeline bam : PR, CI, promotion par digest (contraintes transverses).</bpmn:documentation>
+    <bpmn:laneSet id="P25_livraison_voies">
+      <bpmn:lane id="P25_livraison_voie_dev" name="Rudy et l’agent">
+        <bpmn:flowNodeRef>P25_livraison_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P25_livraison_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P25_livraison_f1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P25_livraison_f2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P25_livraison_voie_ci" name="Intégration continue (bam)">
+        <bpmn:flowNodeRef>P25_livraison_t2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P25_livraison_v</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P25_livraison_t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P25_livraison_t4</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P25_livraison_d" name="Une modification est prête"><bpmn:outgoing>P25_livraison_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="P25_livraison_t1" name="Ouvrir une PR vers dev, sans push direct"><bpmn:documentation>Non implémenté : V0 · MUST · EX-TRA-04 — ruleset actif. Exigences transverses suivies par les issues, sans étape propre : EX-TRA-01, 05, 06, 07, 13.</bpmn:documentation><bpmn:incoming>P25_livraison_flux1</bpmn:incoming><bpmn:outgoing>P25_livraison_flux2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="P25_livraison_t2" name="Lancer tests à 100 %, secrets, images, extensions"><bpmn:documentation>Non implémenté : V0 · MUST · EX-TRA-14, EX-TRA-02, EX-TRA-03 — seuil de couverture bloquant ; aucun .env, aucune image Ankama.</bpmn:documentation><bpmn:incoming>P25_livraison_flux2</bpmn:incoming><bpmn:outgoing>P25_livraison_flux3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P25_livraison_v" name="CI verte ?"><bpmn:incoming>P25_livraison_flux3</bpmn:incoming><bpmn:outgoing>P25_livraison_flux4</bpmn:outgoing><bpmn:outgoing>P25_livraison_flux5</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P25_livraison_t3" name="Construire l’image une fois et la déployer sur dev"><bpmn:documentation>Non implémenté : V0 · MUST · EX-TRA-04 — route de santé exigée (EX-SUP-01).</bpmn:documentation><bpmn:incoming>P25_livraison_flux4</bpmn:incoming><bpmn:outgoing>P25_livraison_flux6</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="P25_livraison_t4" name="Promouvoir par digest vers staging puis main"><bpmn:documentation>Non implémenté : V0 · MUST · EX-TRA-04 — version vX.Y.Z sur main.</bpmn:documentation><bpmn:incoming>P25_livraison_flux6</bpmn:incoming><bpmn:outgoing>P25_livraison_flux7</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P25_livraison_f1" name="Version publiée"><bpmn:incoming>P25_livraison_flux7</bpmn:incoming></bpmn:endEvent>
+    <bpmn:endEvent id="P25_livraison_f2" name="PR bloquée"><bpmn:incoming>P25_livraison_flux5</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P25_livraison_flux1" sourceRef="P25_livraison_d" targetRef="P25_livraison_t1" />
+    <bpmn:sequenceFlow id="P25_livraison_flux2" sourceRef="P25_livraison_t1" targetRef="P25_livraison_t2" />
+    <bpmn:sequenceFlow id="P25_livraison_flux3" sourceRef="P25_livraison_t2" targetRef="P25_livraison_v" />
+    <bpmn:sequenceFlow id="P25_livraison_flux4" name="Oui" sourceRef="P25_livraison_v" targetRef="P25_livraison_t3" />
+    <bpmn:sequenceFlow id="P25_livraison_flux5" name="Non" sourceRef="P25_livraison_v" targetRef="P25_livraison_f2" />
+    <bpmn:sequenceFlow id="P25_livraison_flux6" sourceRef="P25_livraison_t3" targetRef="P25_livraison_t4" />
+    <bpmn:sequenceFlow id="P25_livraison_flux7" sourceRef="P25_livraison_t4" targetRef="P25_livraison_f1" />
+    <bpmn:textAnnotation id="P25_livraison_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P25_livraison_diagram">
+    <bpmndi:BPMNPlane id="P25_livraison_plane" bpmnElement="P25_livraison_collab">
+      <bpmndi:BPMNShape id="P25_livraison_pool_di" bpmnElement="P25_livraison_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1440" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_voie_dev_di" bpmnElement="P25_livraison_voie_dev" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1410" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_voie_ci_di" bpmnElement="P25_livraison_voie_ci" isHorizontal="true">
+        <dc:Bounds x="70" y="280" width="1410" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_d_di" bpmnElement="P25_livraison_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_t1_di" bpmnElement="P25_livraison_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="60" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_t2_di" bpmnElement="P25_livraison_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="520" y="300" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_v_di" bpmnElement="P25_livraison_v" isMarkerVisible="true">
+        <dc:Bounds x="760" y="315" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="717" y="296" width="66" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_t3_di" bpmnElement="P25_livraison_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="900" y="300" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_t4_di" bpmnElement="P25_livraison_t4" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="1090" y="300" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_f1_di" bpmnElement="P25_livraison_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1337" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P25_livraison_f2_di" bpmnElement="P25_livraison_f2" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="957" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P25_livraison_flux1_di" bpmnElement="P25_livraison_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="330" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P25_livraison_flux2_di" bpmnElement="P25_livraison_flux2">
+        <di:waypoint x="480" y="100" />
+        <di:waypoint x="495" y="100" />
+        <di:waypoint x="495" y="340" />
+        <di:waypoint x="520" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P25_livraison_flux3_di" bpmnElement="P25_livraison_flux3">
+        <di:waypoint x="670" y="340" />
+        <di:waypoint x="760" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P25_livraison_flux4_di" bpmnElement="P25_livraison_flux4">
+        <di:waypoint x="810" y="340" />
+        <di:waypoint x="900" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="816" y="321" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P25_livraison_flux5_di" bpmnElement="P25_livraison_flux5">
+        <di:waypoint x="785" y="315" />
+        <di:waypoint x="785" y="220" />
+        <di:waypoint x="957" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="789" y="292" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P25_livraison_flux6_di" bpmnElement="P25_livraison_flux6">
+        <di:waypoint x="1050" y="340" />
+        <di:waypoint x="1090" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P25_livraison_flux7_di" bpmnElement="P25_livraison_flux7">
+        <di:waypoint x="1240" y="340" />
+        <di:waypoint x="1312" y="340" />
+        <di:waypoint x="1312" y="100" />
+        <di:waypoint x="1337" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P25_livraison_legende_di" bpmnElement="P25_livraison_legende">
+        <dc:Bounds x="70" y="420" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

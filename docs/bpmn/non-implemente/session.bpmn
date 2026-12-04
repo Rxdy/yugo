@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/bpmn/generer.mjs : modifier scripts/bpmn/processus.mjs, pas ce fichier. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="P6_session_defs" targetNamespace="https://github.com/Rxdy/yugo/bpmn">
+  <bpmn:collaboration id="P6_session_collab">
+    <bpmn:participant id="P6_session_pool" name="Vérifier la session à chaque requête" processRef="P6_session" />
+  </bpmn:collaboration>
+  <bpmn:process id="P6_session" name="Vérifier la session à chaque requête" isExecutable="false">
+    <bpmn:documentation>Rôle lu en base, session révocable, identité revérifiée toutes les 24 h (P4).</bpmn:documentation>
+    <bpmn:laneSet id="P6_session_voies">
+      <bpmn:lane id="P6_session_voie_user" name="Utilisateur">
+        <bpmn:flowNodeRef>P6_session_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_f1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_f3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_f4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_f2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P6_session_voie_sys" name="Yugo (automatique)">
+        <bpmn:flowNodeRef>P6_session_t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_v1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_v2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_t2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_v3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_t4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_t5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P6_session_t6</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="P6_session_voie_oidc" name="Pocket ID">
+        <bpmn:flowNodeRef>P6_session_t3</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P6_session_d" name="Envoyer une requête avec sa session"><bpmn:outgoing>P6_session_flux1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:serviceTask id="P6_session_t1" name="Lire la session et le rôle en base"><bpmn:documentation>Non implémenté : V0 · MUST · EX-CON-06 — le rôle n’est jamais lu dans un jeton du client.</bpmn:documentation><bpmn:incoming>P6_session_flux1</bpmn:incoming><bpmn:outgoing>P6_session_flux2</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P6_session_v1" name="Session valide et compte actif ?"><bpmn:incoming>P6_session_flux2</bpmn:incoming><bpmn:outgoing>P6_session_flux3</bpmn:outgoing><bpmn:outgoing>P6_session_flux4</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="P6_session_v2" name="Identité vérifiée il y a plus de 24 h ?"><bpmn:incoming>P6_session_flux3</bpmn:incoming><bpmn:outgoing>P6_session_flux5</bpmn:outgoing><bpmn:outgoing>P6_session_flux6</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P6_session_t2" name="Traiter la requête"><bpmn:documentation>Non implémenté : V0 · MUST · EX-CON-06 — l’accès aux fichiers (404 sur l’élément d’autrui) est vérifié par EX-TRA-09, en V1.</bpmn:documentation><bpmn:incoming>P6_session_flux5</bpmn:incoming><bpmn:outgoing>P6_session_flux7</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P6_session_f1" name="Requête traitée"><bpmn:incoming>P6_session_flux7</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="P6_session_t3" name="Confirmer que le sujet existe"><bpmn:documentation>Non implémenté : V1 · MUST · EX-CON-07, EX-ADM-04 — au plus toutes les 24 h ; désynchronisation avec Pocket ID : compte désactivé, jamais de réattribution à un autre sujet.</bpmn:documentation><bpmn:incoming>P6_session_flux6</bpmn:incoming><bpmn:outgoing>P6_session_flux8</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="P6_session_v3" name="Sujet toujours présent ?"><bpmn:incoming>P6_session_flux8</bpmn:incoming><bpmn:outgoing>P6_session_flux9</bpmn:outgoing><bpmn:outgoing>P6_session_flux10</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="P6_session_t4" name="Traiter la requête"><bpmn:documentation>Non implémenté : V1 · MUST · EX-CON-07.</bpmn:documentation><bpmn:incoming>P6_session_flux9</bpmn:incoming><bpmn:outgoing>P6_session_flux11</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P6_session_f3" name="Requête traitée"><bpmn:incoming>P6_session_flux11</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="P6_session_t5" name="Désactiver le compte, révoquer les sessions"><bpmn:documentation>Non implémenté : V1 · MUST · EX-CON-07 — voir connexion (EX-CON-04) pour la désactivation et deconnexion (EX-CON-03) pour la révocation.</bpmn:documentation><bpmn:incoming>P6_session_flux10</bpmn:incoming><bpmn:outgoing>P6_session_flux12</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P6_session_f4" name="Accès refusé"><bpmn:incoming>P6_session_flux12</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="P6_session_t6" name="Répondre 401"><bpmn:documentation>Non implémenté : V0 · MUST · EX-CON-02 — session expirée, révoquée ou compte désactivé.</bpmn:documentation><bpmn:incoming>P6_session_flux4</bpmn:incoming><bpmn:outgoing>P6_session_flux13</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="P6_session_f2" name="Reconnexion demandée"><bpmn:incoming>P6_session_flux13</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="P6_session_flux1" sourceRef="P6_session_d" targetRef="P6_session_t1" />
+    <bpmn:sequenceFlow id="P6_session_flux2" sourceRef="P6_session_t1" targetRef="P6_session_v1" />
+    <bpmn:sequenceFlow id="P6_session_flux3" name="Oui" sourceRef="P6_session_v1" targetRef="P6_session_v2" />
+    <bpmn:sequenceFlow id="P6_session_flux4" name="Non" sourceRef="P6_session_v1" targetRef="P6_session_t6" />
+    <bpmn:sequenceFlow id="P6_session_flux5" name="Non" sourceRef="P6_session_v2" targetRef="P6_session_t2" />
+    <bpmn:sequenceFlow id="P6_session_flux6" name="Oui" sourceRef="P6_session_v2" targetRef="P6_session_t3" />
+    <bpmn:sequenceFlow id="P6_session_flux7" sourceRef="P6_session_t2" targetRef="P6_session_f1" />
+    <bpmn:sequenceFlow id="P6_session_flux8" sourceRef="P6_session_t3" targetRef="P6_session_v3" />
+    <bpmn:sequenceFlow id="P6_session_flux9" name="Oui" sourceRef="P6_session_v3" targetRef="P6_session_t4" />
+    <bpmn:sequenceFlow id="P6_session_flux10" name="Non" sourceRef="P6_session_v3" targetRef="P6_session_t5" />
+    <bpmn:sequenceFlow id="P6_session_flux11" sourceRef="P6_session_t4" targetRef="P6_session_f3" />
+    <bpmn:sequenceFlow id="P6_session_flux12" sourceRef="P6_session_t5" targetRef="P6_session_f4" />
+    <bpmn:sequenceFlow id="P6_session_flux13" sourceRef="P6_session_t6" targetRef="P6_session_f2" />
+    <bpmn:textAnnotation id="P6_session_legende"><bpmn:text>Légende : vert = fait · orange = partiel · rouge = non implémenté · gris = hors périmètre · disque vert = début · disque rouge = fin</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="P6_session_diagram">
+    <bpmndi:BPMNPlane id="P6_session_plane" bpmnElement="P6_session_collab">
+      <bpmndi:BPMNShape id="P6_session_pool_di" bpmnElement="P6_session_pool" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1630" height="1200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_voie_user_di" bpmnElement="P6_session_voie_user" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1600" height="480" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_voie_sys_di" bpmnElement="P6_session_voie_sys" isHorizontal="true">
+        <dc:Bounds x="70" y="520" width="1600" height="480" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_voie_oidc_di" bpmnElement="P6_session_voie_oidc" isHorizontal="true">
+        <dc:Bounds x="70" y="1000" width="1600" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_d_di" bpmnElement="P6_session_d" bioc:stroke="#1b5e34" bioc:fill="#43a763">
+        <dc:Bounds x="197" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_t1_di" bpmnElement="P6_session_t1" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="330" y="540" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_v1_di" bpmnElement="P6_session_v1" isMarkerVisible="true">
+        <dc:Bounds x="570" y="555" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="483" y="523" width="110" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_v2_di" bpmnElement="P6_session_v2" isMarkerVisible="true">
+        <dc:Bounds x="760" y="555" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="673" y="607" width="110" height="43" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_t2_di" bpmnElement="P6_session_t2" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="900" y="540" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_f1_di" bpmnElement="P6_session_f1" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1147" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_t3_di" bpmnElement="P6_session_t3" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="900" y="1140" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_v3_di" bpmnElement="P6_session_v3" isMarkerVisible="true">
+        <dc:Bounds x="1140" y="675" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1053" y="643" width="110" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_t4_di" bpmnElement="P6_session_t4" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="1280" y="660" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_f3_di" bpmnElement="P6_session_f3" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1527" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_t5_di" bpmnElement="P6_session_t5" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="1280" y="780" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_f4_di" bpmnElement="P6_session_f4" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="1527" y="322" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_t6_di" bpmnElement="P6_session_t6" bioc:stroke="#c62828" bioc:fill="#f9d3cf">
+        <dc:Bounds x="710" y="900" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P6_session_f2_di" bpmnElement="P6_session_f2" bioc:stroke="#8e1f1b" bioc:fill="#d9534f">
+        <dc:Bounds x="957" y="442" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P6_session_flux1_di" bpmnElement="P6_session_flux1">
+        <di:waypoint x="233" y="100" />
+        <di:waypoint x="305" y="100" />
+        <di:waypoint x="305" y="580" />
+        <di:waypoint x="330" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux2_di" bpmnElement="P6_session_flux2">
+        <di:waypoint x="480" y="580" />
+        <di:waypoint x="570" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux3_di" bpmnElement="P6_session_flux3">
+        <di:waypoint x="620" y="580" />
+        <di:waypoint x="760" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="626" y="561" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux4_di" bpmnElement="P6_session_flux4">
+        <di:waypoint x="595" y="605" />
+        <di:waypoint x="595" y="940" />
+        <di:waypoint x="710" y="940" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="599" y="611" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux5_di" bpmnElement="P6_session_flux5">
+        <di:waypoint x="810" y="580" />
+        <di:waypoint x="900" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="816" y="561" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux6_di" bpmnElement="P6_session_flux6">
+        <di:waypoint x="785" y="555" />
+        <di:waypoint x="785" y="537" />
+        <di:waypoint x="875" y="537" />
+        <di:waypoint x="875" y="1180" />
+        <di:waypoint x="900" y="1180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="756" y="532" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux7_di" bpmnElement="P6_session_flux7">
+        <di:waypoint x="1050" y="580" />
+        <di:waypoint x="1122" y="580" />
+        <di:waypoint x="1122" y="100" />
+        <di:waypoint x="1147" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux8_di" bpmnElement="P6_session_flux8">
+        <di:waypoint x="1050" y="1180" />
+        <di:waypoint x="1115" y="1180" />
+        <di:waypoint x="1115" y="700" />
+        <di:waypoint x="1140" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux9_di" bpmnElement="P6_session_flux9">
+        <di:waypoint x="1190" y="700" />
+        <di:waypoint x="1280" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1196" y="681" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux10_di" bpmnElement="P6_session_flux10">
+        <di:waypoint x="1165" y="725" />
+        <di:waypoint x="1165" y="820" />
+        <di:waypoint x="1280" y="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1169" y="731" width="25" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux11_di" bpmnElement="P6_session_flux11">
+        <di:waypoint x="1430" y="700" />
+        <di:waypoint x="1502" y="700" />
+        <di:waypoint x="1502" y="220" />
+        <di:waypoint x="1527" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux12_di" bpmnElement="P6_session_flux12">
+        <di:waypoint x="1430" y="820" />
+        <di:waypoint x="1510" y="820" />
+        <di:waypoint x="1510" y="340" />
+        <di:waypoint x="1527" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P6_session_flux13_di" bpmnElement="P6_session_flux13">
+        <di:waypoint x="860" y="940" />
+        <di:waypoint x="885" y="940" />
+        <di:waypoint x="885" y="460" />
+        <di:waypoint x="957" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="P6_session_legende_di" bpmnElement="P6_session_legende">
+        <dc:Bounds x="70" y="1260" width="760" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

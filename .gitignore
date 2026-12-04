@@ -1,8 +1,15 @@
+# Secrets : jamais dans Git (fournir un .env.example à la place)
+.env
+.env.*
+!.env.example
+secrets/
+
+# Images de référence (droits d'auteur), jamais publiées
+references/
+
 node_modules/
 dist/
-coverage/
-.env
-secrets/
 *.log
+coverage/
 playwright-report/
 test-results/

@@ -1,0 +1,81 @@
+# Production (meliodas) : rejoint le réseau externe « web » du Traefik existant (EX-TRA-01), qui applique déjà
+# CrowdSec, la limitation de débit et les en-têtes de sécurité à tout l'entrypoint websecure.
+# Les images sont données par digest au déploiement (YUGO_API_IMAGE, YUGO_WEB_IMAGE) ; sans elles, on construit en local.
+name: yugo
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${YUGO_DB_USER:-yugo}
+      POSTGRES_DB: ${YUGO_DB_NAME:-yugo}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks: [interne]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    image: ${YUGO_API_IMAGE:-yugo-api:local}
+    build: { context: ., dockerfile: api/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      YUGO_PORT: 3000
+      YUGO_COMMIT: ${YUGO_COMMIT:-inconnu}
+      YUGO_DB_HOST: db
+      YUGO_DB_PORT: 5432
+      YUGO_DB_NAME: ${YUGO_DB_NAME:-yugo}
+      YUGO_DB_USER: ${YUGO_DB_USER:-yugo}
+      YUGO_DB_PASSWORD_FILE: /run/secrets/db_password
+      YUGO_STORAGE_ROOT: /data/principal
+    secrets: [db_password]
+    volumes:
+      - principal:/data/principal
+    networks: [interne, web]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: web
+      traefik.http.routers.yugo-api.rule: Host(`${YUGO_DOMAIN:?YUGO_DOMAIN requis}`) && (Path(`/api`) || PathPrefix(`/api/`))
+      traefik.http.routers.yugo-api.entrypoints: websecure
+      traefik.http.routers.yugo-api.tls.certresolver: leresolver
+      traefik.http.routers.yugo-api.middlewares: yugo-api-strip
+      traefik.http.middlewares.yugo-api-strip.stripprefix.prefixes: /api
+      traefik.http.services.yugo-api.loadbalancer.server.port: "3000"
+
+  web:
+    image: ${YUGO_WEB_IMAGE:-yugo-web:local}
+    build: { context: ., dockerfile: web/Dockerfile }
+    restart: unless-stopped
+    environment:
+      YUGO_COMMIT: ${YUGO_COMMIT:-inconnu}
+    networks: [web]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: web
+      traefik.http.routers.yugo-web.rule: Host(`${YUGO_DOMAIN:?YUGO_DOMAIN requis}`)
+      traefik.http.routers.yugo-web.entrypoints: websecure
+      traefik.http.routers.yugo-web.tls.certresolver: leresolver
+      traefik.http.services.yugo-web.loadbalancer.server.port: "8080"
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+
+volumes:
+  db:
+  principal:
+
+networks:
+  # Réseau interne : la base n'est joignable que par l'API et n'est exposée nulle part (EX-TRA-07).
+  interne:
+    internal: true
+  web:
+    external: true

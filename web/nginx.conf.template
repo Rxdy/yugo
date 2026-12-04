@@ -1,0 +1,24 @@
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+
+    # Pas de journal d'accès : il écrirait les chemins demandés (EX-TRA-08).
+    access_log off;
+    # Le journal d'erreurs de nginx cite la ligne de requête : on ne garde que le critique.
+    error_log /dev/stderr crit;
+
+    location = /health {
+        default_type application/json;
+        return 200 '{"status":"ok","commit":"${YUGO_COMMIT}"}';
+    }
+
+    # Le service worker et le manifeste ne doivent pas rester en cache.
+    location ~ ^/(sw\.js|registerSW\.js|manifest\.webmanifest)$ {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri /index.html;
+    }
+}

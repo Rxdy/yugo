@@ -1,5 +1,5 @@
 # Contexte de build : la racine du dépôt (docker build -f api/Dockerfile .)
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY api/package.json api/
@@ -8,14 +8,14 @@ RUN npm ci -w @yugo/api
 COPY api api
 RUN npm run build -w @yugo/api
 
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY api/package.json api/
 COPY web/package.json web/
 RUN npm ci -w @yugo/api --omit=dev
 
-FROM node:22-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 WORKDIR /app/api
 COPY --from=deps /app/node_modules /app/node_modules
